@@ -1,0 +1,112 @@
+[project]
+site_name = "Drupal Optimize Documentation"
+site_description = "Consent-first, cache-safe, zero-warehouse personalization and experimentation for Drupal Canvas."
+site_url = "https://mandclu.github.io/optimize-docs/"
+repo_url = "https://github.com/mandclu/optimize-docs"
+repo_name = "mandclu/optimize-docs"
+edit_uri = "edit/main/docs/"
+copyright = "Drupal Optimize contributors &mdash; GPL-2.0-or-later"
+
+nav = [
+  { "Home" = "index.md" },
+  { "1. Overview & Architecture" = [
+    { "Architecture & Privacy Invariants" = "overview/architecture.md" },
+  ] },
+  { "2. Content Authoring Guide" = [
+    { "Canvas Personalization & Sentence Builder" = "authoring/canvas-personalization.md" },
+  ] },
+  { "3. Site Building & Recipes" = [
+    { "Recipes & Installation" = "site-building/recipes-and-installation.md" },
+    { "Visitor Attributes & Mautic" = "site-building/visitor-attributes-and-mautic.md" },
+  ] },
+  { "4. Edge & Caching Architecture" = [
+    { "Portable Conditions & Cloudflare Workers" = "edge-caching/portable-conditions.md" },
+    { "Hardened Analytics Beacon" = "edge-caching/beacon-architecture.md" },
+  ] },
+  { "5. Experimentation & Analytics" = [
+    { "Condition Analytics & MVT" = "experimentation/analytics-and-mvt.md" },
+    { "External Adapters (GrowthBook, GA4, Matomo, Umami, PostHog)" = "experimentation/external-adapters.md" },
+  ] },
+  { "6. AI & MCP Governance" = [
+    { "MCP Servers, Tool API & Canvas Page Agent" = "ai-mcp/mcp-and-agents.md" },
+  ] },
+  { "7. Manual QA & Checkpoints" = [
+    { "Consolidated Checkpoints 1–3" = "qa/checkpoints.md" },
+  ] },
+  { "Architecture Decisions (ADRs)" = [
+    { "Overview" = "decisions/index.md" },
+    { "ADR-001: Why Boolean-Returning ECA Models Are Non-Priority" = "decisions/adr-001-boolean-eca-models.md" },
+    { "ADR-002: JsonLogic (v1) Over CEL for Portable Conditions" = "decisions/adr-002-jsonlogic-over-cel.md" },
+    { "ADR-003: Deferring the Hardened Beacon Micro-Endpoint" = "decisions/adr-003-hardened-beacon-deferral.md" },
+    { "ADR-004: Human-in-the-Loop Publishing & Zero Autonomous Promotion" = "decisions/adr-004-human-in-the-loop-publishing.md" },
+  ] },
+  { "Tags" = "tags.md" },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "announce.dismiss",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
