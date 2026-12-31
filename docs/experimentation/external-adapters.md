@@ -28,6 +28,16 @@ Condition Analytics keeps its results in Drupal and sends nothing elsewhere. An 
 
 Not sure? Start without an adapter. The [leaderboard in Drupal](analytics-and-mvt.md#read-the-reports) is enough to run A/B tests.
 
+### Who each one suits
+
+- **GA4:** your reports and campaigns already live in Google Analytics, and the variants should be there too.
+- **GrowthBook:** you run many tests, and have analytics data and a developer to connect it. It adds [sequential testing and CUPED](../learn/advanced-testing.md#faster-answers-from-the-same-visitors) on its paid plans. As of December 2026, its [cloud version](https://www.growthbook.io/pricing) is free for up to three users, and the Pro plan costs $40 per user per month.
+- **Matomo:** you want to keep visitor data on your own server, as many public organizations do, and use its reports or its paid heatmaps and form analytics.
+- **PostHog:** a product or design team wants to see *why* a version does better, with funnels and recordings of sessions. As of December 2026, a million requests for flags a month [are free](https://posthog.com/pricing).
+- **Umami:** you want simple figures without cookies, and don't need to follow a visitor over several days.
+
+[Growing your program](../learn/growing-your-program.md#four-stages) suggests when to add one.
+
 ## What all adapters do
 
 They send data in two ways:

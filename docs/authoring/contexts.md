@@ -14,6 +14,11 @@ A **Context** is a named set of conditions, such as "Spring campaign visitors" o
 
 You need the permission **Administer contexts** to create one. To choose one in Canvas, an editor needs only **Use Contexts in conditional containers**.
 
+To decide which audiences are worth having, start with [Planning a personalization campaign](../learn/planning-a-campaign.md).
+
+!!! tip "Do this with AI"
+    Anyone who may use Contexts can ask the [assistant in Canvas](../ai-mcp/canvas-assistant.md) which ones exist. With **Administer contexts**, you can also ask it to create one. A Context isn't a draft: it is saved at once, so check its conditions here.
+
 ## Turn on the interface
 
 The forms are in a separate module, Context UI, which the Optimize recipe doesn't install:

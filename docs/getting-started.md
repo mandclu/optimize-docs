@@ -10,6 +10,8 @@ tags:
 
 This page takes you from a Drupal site to a first personalized page. Installing takes a few minutes, depending on Composer. The personalization itself takes about ten.
 
+If words such as *variant* and *Default* are new to you, read [How personalization works in Drupal](learn/how-personalization-works.md) first.
+
 At the end, visitors who follow a newsletter link see a different message from everyone else, and the reports count both.
 
 !!! note "The Optimize recipes aren't on Drupal.org yet"
@@ -135,6 +137,8 @@ Go on with step 3 above.
 
 ## Where to go next
 
+- [Planning a personalization campaign](learn/planning-a-campaign.md): choose audiences and variants, with a checklist.
+- [A/B testing basics](learn/ab-testing-basics.md): what a test can prove, and how many visitors it takes.
 - [Personalize a Canvas page](authoring/canvas-personalization.md): all the options for rules and groups.
 - [Contexts and conditions](authoring/contexts.md): create audiences of your own.
 - [Condition Analytics and MVT](experimentation/analytics-and-mvt.md): run an A/B test.
