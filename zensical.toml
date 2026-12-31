@@ -10,6 +10,14 @@ copyright = "Drupal Optimize contributors &mdash; GPL-2.0-or-later"
 nav = [
   { "Home" = "index.md" },
   { "Getting started" = "getting-started.md" },
+  { "Learn the concepts" = [
+    { "How personalization works in Drupal" = "learn/how-personalization-works.md" },
+    { "Planning a personalization campaign" = "learn/planning-a-campaign.md" },
+    { "A/B testing basics" = "learn/ab-testing-basics.md" },
+    { "Reading results without being fooled" = "learn/reading-results.md" },
+    { "Multivariate and advanced testing" = "learn/advanced-testing.md" },
+    { "Growing your program" = "learn/growing-your-program.md" },
+  ] },
   { "Overview" = [
     { "Architecture" = "overview/architecture.md" },
     { "Compatibility" = "overview/compatibility.md" },
@@ -45,7 +53,9 @@ nav = [
     { "PostHog" = "experimentation/adapters/posthog.md" },
   ] },
   { "AI and MCP" = [
-    { "MCP servers and the page agent" = "ai-mcp/mcp-and-agents.md" },
+    { "AI and MCP overview" = "ai-mcp/mcp-and-agents.md" },
+    { "Use the AI assistant in Canvas" = "ai-mcp/canvas-assistant.md" },
+    { "Connect an AI program over MCP" = "ai-mcp/connect-over-mcp.md" },
     { "Tool reference" = "ai-mcp/tool-reference.md" },
   ] },
   { "Use cases" = [
