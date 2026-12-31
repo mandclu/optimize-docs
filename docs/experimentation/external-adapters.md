@@ -1,34 +1,66 @@
 ---
-title: External Adapters (GrowthBook, GA4, Matomo, Umami, PostHog)
+title: External adapters
 tags:
   - experimentation
-  - growthbook
   - ga4
+  - growthbook
   - matomo
   - umami
   - posthog
 ---
 
-# External Adapters
+# External adapters
 
-`condition_analytics` delegates advanced statistical math, enterprise reporting, and qualitative UX diagnostics (heatmaps, funnels, session replays) to external platforms through consent-gated `#[AnalyticsSink]` dispatchers and visibility providers.
+**Status:** Available
 
-## Adapter Comparison Matrix
+Condition Analytics keeps its results in Drupal and sends nothing elsewhere. An adapter is a separate module that also reports to a tool you already use. Install only the ones you need. You can use more than one.
 
-| Adapter Module | Recipe | Primary Capabilities | Key Constraints & Guardrails |
-| :--- | :--- | :--- | :--- |
-| `condition_analytics_growthbook` | `recipes/optimize_growthbook` | GrowthBook PHP SDK `v3+`, PSR-16 feature caching, Bayesian stats, CUPED, sequential testing, Multi-Armed Bandits, warehouse SQL, Wave 7 REST lifecycle sync | `ca_gb_id` `HttpOnly` cookie only after `ConsentGate`; `2s` timeout fallback; never commit `rest_api_key` to exported config; `202 Accepted` approval gates preserved. |
-| `condition_analytics_ga4` | `recipes/optimize_ga4` | GA4 Measurement Protocol (`Ga4EventSink`), 25-event batching, DebugView (`/debug/mp/collect`) | Requires `js/ga4-session-bridge.js` (`ca_ga4_bridge` cookie, 72-hour max TTL) to pass `client_id` / `session_id`; respects 50/25/10 dimension caps and omits `matched_provider_rule`; zero traffic when consent denied. |
-| `condition_analytics_matomo` | `recipes/optimize_matomo` | Matomo Content Tracking (`Action::TYPE_CONTENT_NAME`) & visit-scoped custom dimensions | Pairs with Drupal `matomo` module; supports cookieless `config_id` mode and deep links to Matomo reports. |
-| `condition_analytics_umami` | `recipes/optimize_umami` | Lightweight cookieless event sink for funnels, journeys, heatmaps, session replays | Configurable tracker script & collect endpoint paths to resist ad-blocker stripping. |
-| `condition_analytics_posthog` | `recipes/optimize_posthog` | PostHog feature-flag & event sink bridge | Consent-gated dispatch via `ConsentGate`. |
+| | [GA4](adapters/ga4.md) | [GrowthBook](adapters/growthbook.md) | [Matomo](adapters/matomo.md) | [Umami](adapters/umami.md) | [PostHog](adapters/posthog.md) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Choose it for** | Seeing variants beside your other Google Analytics data | Feature flags and advanced statistics | Self-hosted analytics with content reports | Small, cookieless analytics | Feature flags with product analytics |
+| **Can decide which variant shows** | No | Yes | No | No | Yes |
+| **Reports each visitor's experiments** | Yes, from the browser | Through the GA4 or PostHog adapter | Yes, from the browser | Yes, from the browser | Yes, from the browser |
+| **Can count visitors without consent** | No | No | Optional | Optional | No |
+| **Needs a secret** | API secret | Client key; REST key for guardrails | Optional token | No | Project API key |
+| **Own cookie** | `ca_ga4_bridge` | `ca_gb_id` | None | None | `ca_ph_id` |
+| **Hosting** | Google | Cloud or your own | Cloud or your own | Cloud or your own | Cloud or your own |
+| **Recipe** | `optimize_ga4` | `optimize_growthbook` | `optimize_matomo` | `optimize_umami` | `optimize_posthog` |
 
-## GrowthBook Setup Highlights
+Not sure? Start without an adapter. The [leaderboard in Drupal](analytics-and-mvt.md#read-the-reports) is enough to run A/B tests.
 
-- **Local DDEV:** Use the `mandclu/ddev-growthbook` DDEV add-on (`ddev add-on get mandclu/ddev-growthbook && ddev restart && ddev growthbook`), which provisions GrowthBook, MongoDB, and a PostgreSQL warehouse (`http://growthbook:3100` for PHP SDK, `https://<project>.ddev.site:3000` for UI).
-- **Wave 7 REST API Lifecycle Sync:** `GrowthBookRestClient` wraps `GET /v1/experiments`, `GET /v2/features/{id}`, `POST /v1/experiments`, and `GET /v1/experiments/{id}/results` with `X-GrowthBook-Requested-By` audit headers. `GrowthBookFeatureToggler` listens for `GuardrailBreachedEvent` and invokes `POST /v2/features/{id}/toggle` to pause degraded features automatically.
+## What all adapters do
 
-## GA4 Setup Highlights
+They send data in two ways:
 
-- **72-Hour Session Bridge:** Server-sent Measurement Protocol hits appear as `(not set)` unless paired with an active browser session within 72 hours. `js/ga4-session-bridge.js` attaches **only** when `ConsentGate` resolves `STATE_GRANTED`, reading `client_id` and `session_id` via `gtag('get', ...)` or GTM `dataLayer` into `ca_ga4_bridge`.
-- **Cardinality & EEA Consent Mode v2:** Keep custom dimensions within GA4's 50 event / 25 user / 10 item caps and below the 500-value high-cardinality threshold.
+- **From the visitor's browser,** after consent: one event per experiment shown, with the visitor ID that the tool itself uses. These are the events to analyze experiments with.
+- **From the server, when cron runs:** totals of how often each variant was shown, and conversions. The totals don't belong to a visitor. Use them to check volumes, never to calculate conversion rates.
+
+They also have in common:
+
+- **Off by default.** Each has a checkbox to turn on sending, on its own settings page under `/admin/config/services/condition-analytics/`.
+- **Consent.** Without it nothing is sent, unless the table says that counting is optional and you choose it. When a visitor withdraws consent, the tracking on the page stops and the adapter's cookie is deleted. Consent is that of Visitor Attributes: see [Consent and GDPR](../privacy/consent-and-gdpr.md).
+- **No personal data.** IP addresses, user agents and email addresses are never sent by the server, and Drupal never stores the tool's visitor IDs.
+- **Failures don't break pages.** They are logged on the `condition_analytics` channel, at most once every five minutes.
+- **Links.** The GrowthBook, Matomo, Umami and PostHog adapters add a column to the leaderboard with links to the tool.
+
+!!! warning "Order conversions are sent too early"
+    The adapters currently report a Commerce order when the cart is created, not when the order is placed. Use the Drupal reports for orders.
+
+## Keep secrets out of configuration
+
+Exported configuration usually ends up in a Git repository. Put a secret in `settings.php` instead:
+
+```php
+$config['condition_analytics_ga4.settings']['api_secret'] = getenv('GA4_API_SECRET') ?: '';
+```
+
+Or install the [Key](https://www.drupal.org/project/key) module and choose a key on the adapter's settings page. The status report warns about a secret that is still in configuration.
+
+A setting in `settings.php` takes precedence. The settings page shows it, but can't change it.
+
+## Nothing arrives?
+
+1. Run cron. Events from the server wait in a queue until it does.
+2. Give consent in a private window, and look at a page with a published Condition Group.
+3. Check that sending is turned on and that the status report shows no problem.
+4. Look at **Reports > Recent log messages** for the type `condition_analytics`.
