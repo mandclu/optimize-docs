@@ -15,6 +15,8 @@ Visitor Attributes (`visitor_attributes`) remembers a small set of facts about a
 !!! warning "Not for access control"
     Anyone can add `?utm_campaign=vip` to a link, or copy a Mautic cookie. Use attributes and audiences to choose content, never to protect it.
 
+For how these fit in with audiences and consent, see [How personalization works in Drupal](../learn/how-personalization-works.md).
+
 ## Attributes
 
 | Attribute | Values | Kept |
@@ -106,6 +108,9 @@ If Mautic is on another subdomain, it also needs CORS and a shared cookie domain
 ### Use an audience
 
 An audience is a condition, a token and an ECA condition like any other attribute. You can also choose it directly in the rule of a conditional container, without a Context. Only audiences you defined are offered, not every segment in Mautic.
+
+!!! tip "Do this with AI"
+    Ask the [assistant in Canvas](../ai-mcp/canvas-assistant.md) "Is Mautic connected, and which segments can we use?" Anyone who may use Contexts in rules can ask that. It can't create a segment in Mautic, and it lists segments that aren't defined as audiences yet: define those first.
 
 ### A page never waits for Mautic
 

@@ -22,6 +22,11 @@ Use a Conditional container on its own to show or hide one section. Use a Condit
 !!! warning "Personalization is not access control"
     Most of what the rules read comes from the visitor's own browser: links, cookies, headers. Use the rules to choose content, never to protect it.
 
+New to this? [How personalization works in Drupal](../learn/how-personalization-works.md) explains the idea first.
+
+!!! tip "Do this with AI"
+    Ask the assistant in Canvas: "Personalize the hero for returning visitors." It builds the Condition Group and drafts the text, for you to review. See [Build a variant for an audience](../ai-mcp/canvas-assistant.md#build-a-variant-for-an-audience).
+
 ## Before you start
 
 - **Permission.** Editors need **Use Contexts in conditional containers**, besides their Canvas permissions. It lets them choose Contexts, not create or change them.
@@ -136,4 +141,4 @@ A visitor who has given consent keeps the same version, in a cookie that lasts 3
 
 - [Contexts and conditions](contexts.md)
 - [Troubleshooting](../help/troubleshooting.md)
-- [Let the AI assistant personalize a page](../ai-mcp/mcp-and-agents.md)
+- [Use the AI assistant in Canvas](../ai-mcp/canvas-assistant.md)

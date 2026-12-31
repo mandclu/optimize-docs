@@ -59,13 +59,16 @@ The reports are at **Reports** (`/admin/reports/condition-analytics`):
 
 ## Run an A/B test
 
-You need the permission **Administer Condition Analytics**.
+You need the permission **Administer Condition Analytics**. If you haven't run a test before, read [A/B testing basics](../learn/ab-testing-basics.md) first.
+
+!!! tip "Do this with AI"
+    The assistant in Canvas can calculate the size, create the experiment and build the versions in one request. See [Set up an A/B test](../ai-mcp/canvas-assistant.md#set-up-an-ab-test).
 
 ### Plan it first
 
 Decide how many visitors the test needs before you start, and don't stop early because one version is ahead. The experiment form asks for:
 
-- **Sample size (visitors per arm).** The default, 1000, is only a starting point: a small improvement on a low conversion rate needs many more. The tool `ca_estimate_sample_size` calculates it: ask an [AI assistant](../ai-mcp/mcp-and-agents.md), or use any sample-size calculator.
+- **Sample size (visitors per arm).** The default, 1000, is only a starting point: a small improvement on a low conversion rate needs many more. The tool `ca_estimate_sample_size` calculates it: ask the [AI assistant](../ai-mcp/canvas-assistant.md#set-up-an-ab-test), or use any sample-size calculator.
 - **Minimum duration (days).** The default is 14. Use whole weeks.
 - **Primary conversion.** Webform submissions, Commerce orders or user registrations. The winner is decided on this one only.
 
@@ -108,6 +111,8 @@ The leaderboard gives each experiment a status:
 
 The experiment's rows count unique visitors, and each visitor's first conversion.
 
+[Reading results without being fooled](../learn/reading-results.md) explains the common mistakes.
+
 ### Guardrails
 
 A guardrail pauses an experiment that does harm. Turn on **Enable automated guardrail pauses**, and set one or more limits. Cron checks them.
@@ -126,13 +131,13 @@ A pause needs clear evidence, not one bad hour. When it happens, the experiment'
 Drupal never publishes a winner by itself. It can prepare the change as a Canvas draft, for a person to review and publish. A draft is made in one of two ways:
 
 - at the end date, if **At end date** says so;
-- with the AI tool `ca_propose_winner`.
+- when you [ask an AI agent for it](../ai-mcp/canvas-assistant.md#get-the-results-and-propose-a-winner), which uses the tool `ca_propose_winner`.
 
 Both refuse while a guardrail has paused the experiment, the traffic is divided wrongly, or no version is clearly ahead. They also wait for the planned sample and duration, and for verified data. An administrator can override those last ones with a reason, which is logged.
 
 ## Multivariate tests
 
-Condition Analytics MVT (`condition_analytics_mvt`) tests several things on a page at once, in every combination: two headlines and two buttons make four combinations.
+Condition Analytics MVT (`condition_analytics_mvt`) tests several things on a page at once, in every combination: two headlines and two buttons make four combinations. [Multivariate and advanced testing](../learn/advanced-testing.md) explains when that is worth it.
 
 !!! warning "Most sites should run A/B tests, one after the other"
     Every combination needs enough visitors. As a benchmark, plan for more than 50,000 conversions a week, over 8 to 12 weeks. The settings of the container warn when your traffic is below that.

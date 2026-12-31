@@ -106,9 +106,13 @@ See [Nothing arrives?](../experimentation/external-adapters.md#nothing-arrives) 
 
 ## The AI assistant doesn't personalize
 
+- **There is no AI panel in Canvas.** Your role needs the permission **Use Drupal Canvas AI**, which the Optimize AI recipe doesn't give. The Canvas AI module (`canvas_ai`) must be installed.
 - **It says that it can't, or builds a new component instead.** At `/admin/config/ai/agents`, check that the Personalization agent exists. The main agent of Canvas AI must be the Drupal Canvas Page Agent.
 - **It says that it lacks a tool.** Your account doesn't have the permission. The [tool reference](../ai-mcp/tool-reference.md) says which one.
 - **It stops halfway.** A proxy may have ended a long request. Look at the draft: what was finished is there. Ask for less at once.
+- **It says only that it can't solve the task.** An error stopped it, and Canvas shows no details. Look at **Reports > Recent log messages**, and check that the AI provider works at `/admin/config/ai/settings`.
+- **It doesn't know what "that test" is.** The personalization agent doesn't see earlier messages. Name the component in each request.
+- **It built an A/B test with an estimate that makes no sense.** Give it your weekly visitors, conversion rate and the improvement you want to detect. See [Set up an A/B test](../ai-mcp/canvas-assistant.md#set-up-an-ab-test).
 - **An MCP client doesn't list a tool.** Restart the server, and check the permissions of the account it runs as.
 
 ## Still stuck?
