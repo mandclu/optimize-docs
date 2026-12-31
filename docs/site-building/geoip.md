@@ -101,7 +101,7 @@ What to expect:
 - **The IP address isn't stored.** It is read from the request, used for the lookup and forgotten.
 - **Private and unknown addresses have no country.** On a local site every visitor is unknown, which is what demo mode is for.
 - **Caching.** A page that uses the country isn't stored in Internal Page Cache. Dynamic Page Cache keeps one version for each country.
-- **In the browser,** the country isn't available. At the edge, [a Cloudflare Worker](../edge-caching/portable-conditions.md) uses Cloudflare's own country, not this database.
+- **In the browser,** the country isn't available. At the edge, [a Cloudflare Worker](../edge-caching/portable-conditions.md#country-and-device) uses Cloudflare's own country, and only if the site needs no consent.
 
 If the site is behind a proxy, tell Drupal so, with `$settings['reverse_proxy']` and `$settings['reverse_proxy_addresses']` in `settings.php`. Otherwise it looks up the proxy's address instead of the visitor's.
 
