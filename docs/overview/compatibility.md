@@ -54,7 +54,7 @@ All of them are beta releases, and all declare Drupal `^11.4 || ^12`.
 | [Klaro](https://www.drupal.org/project/klaro) | Consent | `^3.1` | 3.1.2 | Only in 3.2.0 release candidates |
 | [ECA](https://www.drupal.org/project/eca) | Conversions | `^3.1.8` | 3.1.12 | Yes |
 | [Webform](https://www.drupal.org/project/webform) | Form conversions (optional) | None set | 6.3.2 | No |
-| [Drupal Commerce](https://www.drupal.org/project/commerce) | Order conversions (optional) | None set | Not with a real checkout | Only in 4.0.0 alphas |
+| [Drupal Commerce](https://www.drupal.org/project/commerce) | Order conversions (optional) | None set | 3.4.2 | Only in 4.0.0 alphas |
 | [Token Conditions](https://www.drupal.org/project/token_conditions) | [Rules on tokens](../site-building/token-conditions.md) (optional) | None set | 2.0.x development version | Yes, development version only |
 | [Condition Query](https://www.drupal.org/project/condition_query) | Rules on the query string (optional) | None set | 8.x-1.5 | No |
 

@@ -72,7 +72,7 @@ Decide how many visitors the test needs before you start, and don't stop early b
 
 - **Sample size (visitors per arm).** The default, 1000, is only a starting point: a small improvement on a low conversion rate needs many more. The tool `ca_estimate_sample_size` calculates it: ask the [AI assistant](../ai-mcp/canvas-assistant.md#set-up-an-ab-test), or use any sample-size calculator.
 - **Minimum duration (days).** The default is 14. Use whole weeks.
-- **Primary conversion.** Webform submissions, Commerce orders or user registrations. The winner is decided on this one only. Some Commerce orders aren't credited to the right version: see [orders](eca-conversions.md#build-your-own).
+- **Primary conversion.** Webform submissions, Commerce orders or user registrations. The winner is decided on this one only. Some Commerce orders aren't counted: see [what counts as a conversion](eca-conversions.md#what-counts-as-a-conversion) and [orders](eca-conversions.md#build-your-own).
 
 ### Create the experiment
 
