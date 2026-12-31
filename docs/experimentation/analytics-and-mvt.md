@@ -137,7 +137,7 @@ Both refuse while a guardrail has paused the experiment, the traffic is divided 
 Condition Analytics MVT (`condition_analytics_mvt`) tests several things on a page at once, in every combination: two headlines and two buttons make four combinations.
 
 !!! warning "Most sites should run A/B tests, one after the other"
-    Every combination needs enough visitors. As a benchmark, plan for more than 50,000 conversions a week, over 8 to 12 weeks. The settings of the container warn when your traffic is below that.
+    Every combination needs enough visitors. As a benchmark, plan for more than 50,000 conversions a week, over 8 to 12 weeks. That is about 1 million visitors a week if 5% of them convert, or 1.7 million at 3%. The settings of the container warn when your traffic is below that.
 
 ### Build one
 
