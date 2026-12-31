@@ -33,14 +33,15 @@ All of them are beta releases, and all declare Drupal `^11.4 || ^12`.
 | Module | Latest release |
 | :--- | :--- |
 | [Canvas Conditional Container](https://www.drupal.org/project/canvas_conditional_container) | 1.0.0-beta9 |
-| [Visitor Attributes](https://www.drupal.org/project/visitor_attributes) | 1.0.0-beta5 |
+| [Visitor Attributes](https://www.drupal.org/project/visitor_attributes) | 1.0.0-beta6 |
 | [Visitor Attributes GeoIP](https://www.drupal.org/project/visitor_attributes_geoip) | 1.0.0-beta2 |
-| [Visitor Attributes Mautic](https://www.drupal.org/project/visitor_attributes_mautic) | 1.0.0-beta3 |
-| [Condition Analytics](https://www.drupal.org/project/condition_analytics) | 1.0.0-beta5 |
-| [Condition Analytics MVT](https://www.drupal.org/project/condition_analytics_mvt) | 1.0.0-beta4 |
-| Condition Analytics [GA4](https://www.drupal.org/project/condition_analytics_ga4), [Matomo](https://www.drupal.org/project/condition_analytics_matomo), [PostHog](https://www.drupal.org/project/condition_analytics_posthog), [Umami](https://www.drupal.org/project/condition_analytics_umami) | 1.0.0-beta3 |
+| [Visitor Attributes Mautic](https://www.drupal.org/project/visitor_attributes_mautic) | 1.0.0-beta4 |
+| [Condition Analytics](https://www.drupal.org/project/condition_analytics) | 1.0.0-beta6 |
+| [Condition Analytics MVT](https://www.drupal.org/project/condition_analytics_mvt) | 1.0.0-beta5 |
+| Condition Analytics [GA4](https://www.drupal.org/project/condition_analytics_ga4), [PostHog](https://www.drupal.org/project/condition_analytics_posthog), [Umami](https://www.drupal.org/project/condition_analytics_umami) | 1.0.0-beta4 |
+| [Condition Analytics Matomo](https://www.drupal.org/project/condition_analytics_matomo) | 1.0.0-beta3 |
 | [Condition Analytics GrowthBook](https://www.drupal.org/project/condition_analytics_growthbook) | 1.0.0-beta2 |
-| [Portable Conditions](https://www.drupal.org/project/portable_conditions) | 1.0.0-beta3 |
+| [Portable Conditions](https://www.drupal.org/project/portable_conditions) | 1.0.0-beta4 |
 
 ## Modules they build on
 
