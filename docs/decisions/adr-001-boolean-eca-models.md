@@ -20,7 +20,7 @@ An earlier architectural proposal suggested allowing site builders to author cus
 Boolean-returning ECA models are **intentionally non-priority** as a Context alternative and are reserved at most as a `server-only` escape hatch.
 
 - `visitor_attributes_eca` remains focused on **event-driven conversion attribution** (stamping Webform submissions, Commerce orders, and User registrations) and **privacy erasure** (`visitor_attributes_eca.erasure`).
-- Declarative ECA rule compilation—classifying which ECA condition plugins are purely visitor-dependent vs. event/token-dependent—is reserved for deferred `portable_conditions` Phase 8.
+- Compiling ECA conditions into portable rules is planned, not built. It would first sort ECA's condition plugins into those that depend only on the visitor and those that depend on an event or a token.
 
 ## Consequences (Five Reasons)
 

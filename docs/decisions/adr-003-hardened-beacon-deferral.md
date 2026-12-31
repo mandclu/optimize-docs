@@ -1,5 +1,5 @@
 ---
-title: "ADR-003: Deferring the Hardened Beacon Micro-Endpoint"
+title: "ADR-003: The Hardened Beacon"
 tags:
   - adr
   - condition_analytics
@@ -7,27 +7,61 @@ tags:
   - security
 ---
 
-# ADR-003: Deferring the Hardened Beacon Micro-Endpoint Until `portable_conditions`
+# ADR-003: The Hardened Beacon
 
-**Status:** Accepted (`BEACON_SPIKE.md` Option C)
+**Status:** Accepted. The beacon was deferred at first. It has since shipped, off by default.
 
 ## Context
 
-Pure server-side exposure hooks (`ExposureBufferSubscriber`) do not fire when Internal Page Cache, Varnish, or a CDN serves a cached response. Wave 1 evaluated three options for `navigator.sendBeacon` telemetry:
+Drupal counts an exposure when it renders a Condition Group. When Internal Page Cache, Varnish or a CDN serves the page, Drupal doesn't run, and the exposure isn't counted. The browser can report it with `navigator.sendBeacon`, but that needs an endpoint that anyone can call without logging in.
 
-- **Option A:** Standard Drupal controller (`beacon_enabled`).
-- **Option B:** Stripped-down PHP + Redis micro-endpoint outside `index.php`.
-- **Option C:** Defer the micro-endpoint to Wave 5 (`portable_conditions`), keeping `beacon_enabled: false` by default in Wave 1.
+### Threat model
+
+| Threat | What could happen |
+| :--- | :--- |
+| **Made-up names** | Random container or variant IDs each create a row, until the table is too large to use |
+| **Inflated counts** | A script sends the same exposure many times, and changes the result of an experiment |
+| **Exhausted PHP workers** | Each beacon starts Drupal, so a flood takes the site down |
+| **Bypassed consent** | The browser claims consent the visitor didn't give, or the endpoint records personal data |
+| **Malformed input** | Large bodies or wrong types cause errors or bad data |
+
+### Options
+
+- **A:** a normal Drupal route.
+- **B:** a small PHP script with Redis that doesn't start Drupal.
+- **C:** wait.
 
 ## Decision
 
-Adopt **Option C**: defer the stripped-down PHP + Redis micro-endpoint (`beacon/beacon.php`) until Wave 5 (`portable_conditions`), when Browser and Cloudflare Worker runtimes re-enable full-page and CDN caching for anonymous personalized traffic.
+**First, C.** At that time, a page that used visitor attributes was never cached for everyone, so Drupal counted almost all exposures. A public endpoint would have added risk for little gain. The endpoint had to meet these acceptance criteria before it could ship:
+
+1. It does nothing unless a setting turns it on.
+2. It refuses a beacon with a missing or wrong signature, or an unknown container or variant.
+3. It refuses a variant that has been removed from the site.
+4. It checks the size and type of every field, and answers 400 to a malformed body.
+5. It decides consent on the server. What the browser says about consent is ignored.
+6. Its queue has a maximum length.
+7. No IP address, user agent or visitor ID reaches the tables, the queue, the flood table or the log.
+
+**Then, A and B.** Browser and edge evaluation made fully cached pages possible, so the beacon was built. Both endpoints exist, and a site chooses one:
+
+| | Drupal route | Redis script |
+| :--- | :--- | :--- |
+| Where | `/condition-analytics/beacon` | [`beacon/beacon.php`](https://git.drupalcode.org/project/condition_analytics/-/blob/1.0.x/beacon/beacon.php), at an address you choose |
+| Starts Drupal | Yes | No |
+| Needs | Nothing more | Redis, the `phpredis` extension and a configuration file outside the web root |
+| Limits | Queue length | Queue length, and requests per minute in total and per container |
+
+`beacon_enabled` is `false` by default. The `optimize_edge` recipe turns it on.
 
 ## Consequences
 
-- **Wave 1 Safety & Simplicity:** Prior to Wave 5, pages using `visitor_attributes` already bypass Internal Page Cache and rely on Dynamic Page Cache varied by compact contexts, so server-side hooks capture uncached hits and DPC misses without exposing an unauthenticated endpoint.
-- **Wave 5 Security Blueprint:** When enabled in Wave 5, `beacon/beacon.php` enforces:
-  1. Render-time deterministic **22-character HMAC-SHA256** (`data-ca-sig`) over `(container_id, variant_id, is_fallback, matched_rule_hash)`—cache-safe with no per-visitor nonce or short timestamp.
-  2. **Cached config allowlist** (`beacon_config.json`) + strict schema bounds (`[a-zA-Z0-9_.-]{1,64}`, `is_fallback` in `{0, 1}`, `matched_provider_rule` ≤ 255 chars) to prevent primary-key cardinality flooding.
-  3. **PII-free Redis fixed-window rate limits** (`ca:rl:global:<min>`, `ca:rl:c:<container_id>:<min>`) and bounded queue depth—explicitly avoiding Drupal's core `flood` table because it logs client IPs.
-  4. **Authoritative server-side `ConsentGate` enforcement** (never trusting client-supplied `consent_state`).
+- **The signature is made when the page is rendered.** It covers the container, the variant, whether it is the Default, whether the visitor is held out, and a hash of the matching rule. It is a 22-character HMAC-SHA256. Each kind of message has its own key, derived from the site's beacon key, and a previous key can stay valid while you change keys.
+- **A beacon can be replayed.** The page is cached, so the signature is the same for everyone and can't expire soon. A limit per visitor would need an IP address, which this module doesn't store. Two things follow:
+    - Limiting requests per IP address at the CDN or firewall is **required** when the beacon is on.
+    - Beacon counts are marked unverified. They never promote a winner without an administrator's confirmation.
+- **Drupal's flood service isn't used,** because it stores IP addresses.
+- **Without Redis, the script accepts and drops beacons.** It answers 202 when the extension is missing or Redis can't be reached, so check that counts arrive after you set it up.
+- **Tokens for each request,** made at the edge, or a challenge such as Turnstile are planned.
+
+See [Analytics beacon](../edge-caching/beacon-architecture.md) to set it up. [`BeaconEndpointSecurityTest`](https://git.drupalcode.org/project/condition_analytics/-/blob/1.0.x/tests/src/Functional/BeaconEndpointSecurityTest.php) covers the criteria above.
