@@ -23,3 +23,4 @@ A decision that changed says so, and describes where it ended up. For how the pa
 | [ADR-008: Asynchronous Mautic lookup](adr-008-mautic-async-lookup.md) | Rendering never waits for Mautic | Accepted |
 | [ADR-009: Depending on Mautic Audiences](adr-009-mautic-audiences-dependency.md) | Reuse and improve existing modules | Accepted |
 | [ADR-010: Canvas agent delegation](adr-010-canvas-agent-delegation.md) | A separate agent for personalization | Accepted |
+| [ADR-011: Audiences as yes or no attributes](adr-011-audiences.md) | Any marketing tool, one named attribute for each audience | Accepted |

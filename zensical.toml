@@ -69,6 +69,7 @@ nav = [
     { "ADR-008: Asynchronous Mautic lookup" = "decisions/adr-008-mautic-async-lookup.md" },
     { "ADR-009: Depending on Mautic Audiences" = "decisions/adr-009-mautic-audiences-dependency.md" },
     { "ADR-010: Canvas agent delegation" = "decisions/adr-010-canvas-agent-delegation.md" },
+    { "ADR-011: Audiences as yes or no attributes" = "decisions/adr-011-audiences.md" },
   ] },
   { "Background research" = [
     { "About this research" = "background/index.md" },
