@@ -173,7 +173,7 @@ After publishing, look at the page [as a visitor would](../help/troubleshooting.
 
 ## When it goes wrong
 
-- **It did part of the work.** The rest of the draft is there. Say what is missing, in a new request.
+- **It did part of the work.** What it finished is in the draft. Ask for the rest in a new request.
 - **It did the wrong thing.** Say what to correct, or change it yourself in the editor. To throw away the whole draft of the page, open the list of unpublished changes with the button at the top of the editor, such as **Review 2 changes**, and choose **Discard changes** in the menu of that page. That takes the permission to publish, and it also removes your own unpublished changes.
 - **It says that you lack a permission.** See the table [above](#before-you-start).
 - **It says only that it can't solve the task.** Something failed. Try a smaller request. If that fails too, ask a site builder to look in the site's log.
