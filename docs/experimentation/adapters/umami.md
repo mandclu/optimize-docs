@@ -47,8 +47,10 @@ There is no secret to protect.
 
 `utm_campaign` is the visitor's first campaign, or empty.
 
-!!! warning "Events from the server have the address of the cron request"
-    If cron runs through its web address, that address is sent as the page of the event, and it contains the site's cron key. Run cron with Drush instead.
+Events from the server have the page `/`, and the host name that cron was called with: of the cron address, or the `--uri` of Drush.
+
+!!! warning "Change the cron key after updating from 1.0.0-beta3 or older"
+    Those releases sent the address of the cron request as the page. If your cron runs through its web address, Umami holds the site's cron key: look there for pages that start with `/cron/`. Then set a new key, for example with `drush state:set system.cron_key "$(openssl rand -hex 32)"`, and change the address in your scheduler. With Automated Cron, the page was that of the visitor who triggered cron.
 
 ## Visitors without consent
 

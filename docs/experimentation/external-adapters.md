@@ -46,8 +46,8 @@ They also have in common:
 !!! note "Update the adapters together with Condition Analytics"
     Up to Condition Analytics 1.0.0-beta5, and the GA4 and PostHog adapters 1.0.0-beta3, a conversion from the server had no visitor ID or a wrong one, no campaign, and an order counted when its cart was created. Update Condition Analytics first, then the adapters. Leave conversions from before the update out of reports by user or by campaign.
 
-!!! warning "Known problem: Umami gets the address of the cron request"
-    If cron runs through its web address, Umami's events have that address as their page, and it contains the site's cron key. Run cron with Drush instead. If someone else hosts your Umami, change the cron key afterwards.
+!!! warning "Umami up to 1.0.0-beta3 was sent the cron key"
+    If cron ran through its web address, Umami's events had that address as their page, with the site's cron key. Update the module, then [change the key](adapters/umami.md#what-is-sent).
 
 ## Keep secrets out of configuration
 
