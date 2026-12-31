@@ -60,7 +60,10 @@ The rule that matched is never sent. It has too many different values: GA4 group
 
 ### The session bridge
 
-An event from the server doesn't belong to a session unless it carries the visitor's GA4 IDs. After consent, a small script copies them from Google's tag into the cookie `ca_ga4_bridge`, and Drupal adds them to conversions. The bridge therefore needs Google's tag on the page, directly or through Google Tag Manager.
+An event from the server doesn't belong to a session unless it carries the visitor's GA4 IDs. After consent, a small script copies them from Google's tag into the cookie `ca_ga4_bridge`, so that Drupal can add them to conversions. It needs Google's tag on the page, directly or through Google Tag Manager.
+
+!!! warning "The bridge doesn't reach the conversions yet"
+    Conversions are sent when cron runs, and the visitor's cookie isn't available then. `personalization_conversion` therefore arrives with a random client ID and no session. To compare the versions of an experiment in GA4, use `experiment_viewed` with a key event that GA4 records in the browser, such as a form submission.
 
 ## Test it
 

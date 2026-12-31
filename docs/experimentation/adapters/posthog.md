@@ -46,9 +46,14 @@ PostHog is only ever used with consent. There is no option to count visitors wit
 | `condition_analytics_exposure` | Server | `container_id`, `variant_id`, `is_fallback`, `count` |
 | `condition_analytics_conversion` | Server | `container_id`, `variant_id`, `entity_type`, `is_holdout`, `segments` |
 
-The server's exposure events all belong to one made-up person, `condition-analytics-aggregate`. Leave it out of reports about people. Conversions carry the visitor's own ID, from the cookie `ca_ph_id`.
+The server's exposure events all belong to one made-up person, `condition-analytics-aggregate`. Leave it out of reports about people.
+
+!!! warning "Conversions aren't linked to the visitor yet"
+    Conversions are sent when cron runs, and the visitor's cookie isn't available then. They all arrive under the ID `drupal-anonymous`. To compare the versions of an experiment in PostHog, use `experiment_viewed` with a conversion that PostHog's tracker records itself.
 
 ## Show a variant by a feature flag
+
+PostHog recognizes a visitor by a random ID in the cookie `ca_ph_id`, set after consent for 90 days.
 
 With the visibility provider on, use one of these in the rule of a Conditional container:
 

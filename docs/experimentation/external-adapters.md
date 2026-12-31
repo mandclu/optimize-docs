@@ -33,7 +33,7 @@ Not sure? Start without an adapter. The [leaderboard in Drupal](analytics-and-mv
 They send data in two ways:
 
 - **From the visitor's browser,** after consent: one event per experiment shown, with the visitor ID that the tool itself uses. These are the events to analyze experiments with.
-- **From the server, when cron runs:** totals of how often each variant was shown, and conversions. The totals don't belong to a visitor. Use them to check volumes, never to calculate conversion rates.
+- **From the server, when cron runs:** totals of how often each variant was shown, and conversions. Neither is linked to a visitor. Use them to check volumes, never to calculate conversion rates.
 
 They also have in common:
 
@@ -43,8 +43,9 @@ They also have in common:
 - **Failures don't break pages.** They are logged on the `condition_analytics` channel, at most once every five minutes.
 - **Links.** The GrowthBook, Matomo, Umami and PostHog adapters add a column to the leaderboard with links to the tool.
 
-!!! warning "Order conversions are sent too early"
-    The adapters currently report a Commerce order when the cart is created, not when the order is placed. Use the Drupal reports for orders.
+!!! warning "Known problems with the conversions from the server"
+    - They reach GA4 and PostHog without the visitor's ID. To analyze an experiment there, use a conversion that the tool records itself, in the browser: a GA4 key event or a PostHog event or action.
+    - A Commerce order is reported when the cart is created, not when the order is placed. Use the Drupal reports for orders.
 
 ## Keep secrets out of configuration
 

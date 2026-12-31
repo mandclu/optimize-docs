@@ -55,7 +55,7 @@ Each visitor gets a random ID in the cookie `ca_gb_id`, for 30 days, after conse
 
 GrowthBook calculates results from your analytics data, not from Drupal. It needs to know which visitor saw which variation.
 
-- **With the [GA4](ga4.md) or [PostHog](posthog.md) adapter**, the browser sends `experiment_viewed` events with `experiment_id` and `variation_id` to that tool. Connect GrowthBook to its data. This is the way to go for most sites.
+- **With the [GA4](ga4.md) or [PostHog](posthog.md) adapter**, the browser sends `experiment_viewed` events with `experiment_id` and `variation_id` to that tool. Connect GrowthBook to its data, and define the metrics there on conversions that the tool records in the browser. This is the way to go for most sites.
 - **The tracking endpoint** receives only totals and conversions, as JSON. Use it to check volumes in your own warehouse, not as GrowthBook's source of exposures.
 
 ## Switch a feature off when it does harm
