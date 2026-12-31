@@ -1,5 +1,5 @@
 ---
-title: AI and MCP
+title: AI and MCP overview
 tags:
   - ai-mcp
   - canvas_conditional_container
@@ -7,124 +7,42 @@ tags:
   - condition_analytics
 ---
 
-# AI and MCP
+# AI and MCP overview
 
 **Status:** Available
 
-An AI agent can build personalized pages and experiments for you. "Show a different hero to returning visitors" becomes a draft in Canvas, which you review and publish. There are two ways to use it:
-
-- **In Canvas,** with its AI assistant.
-- **From an external program,** such as Claude Desktop or Claude Code, over the Model Context Protocol (MCP).
-
-Both use the same tools and the same permissions. The [tool reference](tool-reference.md) lists them.
+You can ask an AI agent to build personalized pages and experiments for you. "Show a different hero to returning visitors" becomes a draft in Canvas, which a person reviews and publishes.
 
 None of this is needed for personalization itself. The tools are in separate submodules, so a site without them has no AI code.
 
-## In Canvas
+## What it can help with
 
-### Install
+- **Make variants.** The slow part of personalization is often writing another version for each audience. The agent copies a component, sets the rule, and drafts the text.
+- **Set up tests.** It works out how many visitors an A/B test needs, creates the experiment and builds the versions.
+- **Read results.** It reports how a test is doing, with warnings, and can prepare the winner as a draft.
+- **Answer questions,** such as "Which audiences do we already have?"
+- **Check the setup,** for example whether a rule can ever match, or whether Mautic is connected.
 
-Apply the [Optimize AI recipe](../site-building/recipes-and-installation.md) after the Optimize recipe:
+It doesn't decide what is worth personalizing or testing. For that, see [Planning a personalization campaign](../learn/planning-a-campaign.md) and [A/B testing basics](../learn/ab-testing-basics.md).
 
-```bash
-composer require 'drupal/optimize_ai:^1.0@beta'
-drush recipe ../recipes/optimize_ai
-```
+## Choose a route
 
-It installs the modules, makes the Drupal Canvas Page Agent the main agent of Canvas AI, and lets content editors use Contexts in rules. It doesn't choose an AI provider. Do that yourself:
+There are two ways to use it. Both use the same Optimize tools, and both can do only what the Drupal account they work as may do.
 
-1. Install a provider module, such as [Anthropic](https://www.drupal.org/project/ai_provider_anthropic) or [OpenAI](https://www.drupal.org/project/ai_provider_openai), and store its API key with the Key module.
-2. At `/admin/config/ai/settings`, choose it as the default for **Chat with Tools/Function Calling**.
+| | [The assistant in Canvas](canvas-assistant.md) | [An outside program over MCP](connect-over-mcp.md) |
+| :--- | :--- | :--- |
+| **What it is** | A chat panel in the Canvas editor | A program such as Claude Desktop or Claude Code, connected with the Model Context Protocol (MCP) |
+| **Best for** | Work on the page you have open | Work on many pages, or with files on your computer |
+| **Who it suits** | Content creators | Site builders and developers |
+| **Works as** | You, with your permissions | One account that you choose for it |
+| **AI model** | The provider your site uses | The one the program uses |
+| **To set up** | [An AI provider and the recipe](canvas-assistant.md#set-it-up) | [An account, and a connection on each computer](connect-over-mcp.md#install) |
 
-The model must support tool calling. A small model makes simpler pages and more mistakes.
-
-The tools for multivariate tests and GrowthBook aren't included:
-
-```bash
-drush pm:install condition_analytics_mvt_tools
-drush pm:install condition_analytics_growthbook_tools
-```
-
-### Use
-
-Open a page in Canvas and ask the assistant. Name the component and the audience:
-
-- "Show returning visitors a different headline in the hero."
-- "Set up an A/B test of the hero with two headlines. We get 8,000 visitors a week."
-- "Which audiences do we already have?"
-- "How is the experiment on the pricing table doing?"
-
-The page agent hands these requests to a second agent, the **Personalization agent**. It copies the component into a variant, leaves the original as the Default, and writes draft text for the copy. Then it checks the result. Review the text: where it needed a fact, such as a quote, a price or a name, it leaves a marker that starts with `[PLACEHOLDER]`.
-
-Things to know:
-
-- A request can take a while, and the assistant doesn't show progress. A proxy with a short time limit can stop it.
-- The agent stops after 16 steps. Ask for one thing at a time.
-- It works only if the main agent is the Drupal Canvas Page Agent. Canvas's other agent, `canvas_agent`, doesn't hand requests on.
-
-Both agents are at `/admin/config/ai/agents`. How they work together, and why, is in [ADR-010](../decisions/adr-010-canvas-agent-delegation.md).
-
-### Help it find the right images
-
-The agent searches your media library by name, alt text and filename. At `/admin/config/content/ccc-tools/media-search` you can add fields, such as tags, and write guidance, such as "Prefer images tagged with the same product as the page."
-
-## From an external program
-
-### Install
-
-The Optimize AI recipe includes what you need. Without it:
-
-```bash
-composer require 'drupal/mcp_server:^2.0@beta' 'drupal/mcp_server_tool_bridge:^1.0@beta' 'drupal/canvas_tools:^1.0@beta'
-drush pm:install mcp_server_tool_bridge canvas_conditional_container_tools visitor_attributes_tools condition_analytics_tools
-```
-
-Each tools module registers its own tools with the MCP server.
-
-### Create an account for it
-
-The server runs as one Drupal account, and that account's permissions decide what it can do. **Don't use an administrator.** Create an account with a role that has only these:
-
-| To | Permission |
-| :--- | :--- |
-| Edit pages | Edit Canvas Page (`edit canvas_page`) |
-| Use Contexts in rules | Use Contexts in conditional containers |
-| See results | Access Condition Analytics dashboards |
-| Create Contexts | Administer contexts |
-| Set up experiments | Administer Condition Analytics |
-
-Leave out **Publish Drupal Canvas Content** (`publish auto-saves`). The Canvas Tools module has a tool that publishes, and this is what stops an agent from using it.
-
-### Connect on your own computer
-
-In a DDEV project, put this in `.mcp.json` for Claude Code. `ai_editor` is the name of the account:
-
-```json
-{
-  "mcpServers": {
-    "drupal": {
-      "command": "ddev",
-      "args": ["drush", "mcp:server", "ai_editor"]
-    }
-  }
-}
-```
-
-Without DDEV, use the absolute path to `vendor/bin/drush` as the command. For a program that doesn't start in the project folder, such as Claude Desktop, see the README of [MCP Server](https://www.drupal.org/project/mcp_server).
-
-Restart the server after you change permissions or install a module. It reads the list of tools only when it starts.
-
-### Connect to a remote site
-
-The MCP server also answers at `/mcp`, for accounts with the permission **Access MCP server**. An external program needs OAuth for that: install [MCP Server OAuth](https://www.drupal.org/project/mcp_server_oauth) and follow its README. It is an alpha release.
-
-### Teach it the workflow
-
-The module comes with a skill, a text that explains to an agent how to personalize a page: which kind of signal to use, in which order to call the tools, and what never to do. It is `.agents/skills/personalize-canvas-page/SKILL.md` in the folder of `canvas_conditional_container_tools`. Copy it to where your program looks for skills. The agent in Canvas has these instructions already.
+Start with the assistant in Canvas if you're not sure. A site can have both.
 
 ## What an agent can and can't change
 
-**Changes to pages are drafts.** Visitors see them only after someone publishes them in Canvas. The agent in Canvas has no tool for publishing. See [ADR-004](../decisions/adr-004-human-in-the-loop-publishing.md).
+**Changes to pages are drafts.** Visitors see them only after someone publishes them in Canvas. The agent in Canvas has no tool for publishing. An outside program does have one, and [the permissions of its account](connect-over-mcp.md#create-an-account-for-it) are what stop it. See [ADR-004](../decisions/adr-004-human-in-the-loop-publishing.md).
 
 **Some changes aren't drafts.** They take effect at once:
 
@@ -136,9 +54,11 @@ The module comes with a skill, a text that explains to an agent how to personali
 | `ca_freeze_exposures` | The experiment: new visitors no longer join |
 | `growthbook_create_experiment_draft`, `growthbook_toggle_feature` | GrowthBook |
 
-If that is a problem, leave out the permission that the tool needs.
+If that is a problem, leave out the permission that the tool needs. The [tool reference](tool-reference.md) lists every tool with its permission.
 
 !!! danger "Personalization is not access control"
     A visitor can change the signals that rules use. Never let an agent, or anyone else, hide confidential content with a rule. The tools tell the agent this, but it's still up to the person who reviews the draft.
 
-**What the AI provider sees.** The provider receives what you ask and what the tools return: the text of the page, and the names and results of Contexts and experiments. No tool returns data about individual visitors or Mautic contacts.
+## What the AI provider sees
+
+The provider receives what you ask and what the tools return: the text of the page, and the names and results of Contexts and experiments. No Optimize tool returns data about individual visitors or Mautic contacts.

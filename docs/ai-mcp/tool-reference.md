@@ -9,7 +9,7 @@ tags:
 
 **Status:** Available
 
-These are the tools that the Optimize modules give to AI agents, in Canvas or through MCP. How to set them up is in [AI and MCP](mcp-and-agents.md).
+These are the tools that the Optimize modules give to AI agents, in Canvas or through MCP. To set them up and use them, see [Use the AI assistant in Canvas](canvas-assistant.md) or [Connect an AI program over MCP](connect-over-mcp.md).
 
 There are 30 tools in 6 submodules. Install only the ones for the modules you use: the tools are of no use without them.
 
