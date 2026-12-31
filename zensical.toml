@@ -9,36 +9,72 @@ copyright = "Drupal Optimize contributors &mdash; GPL-2.0-or-later"
 
 nav = [
   { "Home" = "index.md" },
-  { "1. Overview & Architecture" = [
-    { "Architecture & Privacy Invariants" = "overview/architecture.md" },
+  { "Getting started" = "getting-started.md" },
+  { "Overview" = [
+    { "Architecture" = "overview/architecture.md" },
+    { "Compatibility" = "overview/compatibility.md" },
   ] },
-  { "2. Content Authoring Guide" = [
-    { "Canvas Personalization & Sentence Builder" = "authoring/canvas-personalization.md" },
+  { "Content authoring" = [
+    { "Personalize a Canvas page" = "authoring/canvas-personalization.md" },
+    { "Contexts and conditions" = "authoring/contexts.md" },
   ] },
-  { "3. Site Building & Recipes" = [
-    { "Recipes & Installation" = "site-building/recipes-and-installation.md" },
-    { "Visitor Attributes & Mautic" = "site-building/visitor-attributes-and-mautic.md" },
+  { "Site building" = [
+    { "Recipes and installation" = "site-building/recipes-and-installation.md" },
+    { "Visitor Attributes and Mautic" = "site-building/visitor-attributes-and-mautic.md" },
+    { "GeoIP" = "site-building/geoip.md" },
+    { "Token conditions" = "site-building/token-conditions.md" },
   ] },
-  { "4. Edge & Caching Architecture" = [
-    { "Portable Conditions & Cloudflare Workers" = "edge-caching/portable-conditions.md" },
-    { "Hardened Analytics Beacon" = "edge-caching/beacon-architecture.md" },
+  { "Privacy" = [
+    { "Consent and GDPR" = "privacy/consent-and-gdpr.md" },
   ] },
-  { "5. Experimentation & Analytics" = [
-    { "Condition Analytics & MVT" = "experimentation/analytics-and-mvt.md" },
-    { "External Adapters (GrowthBook, GA4, Matomo, Umami, PostHog)" = "experimentation/external-adapters.md" },
+  { "Edge and caching" = [
+    { "Portable Conditions and Cloudflare Workers" = "edge-caching/portable-conditions.md" },
+    { "Reverse proxies, Varnish and CDNs" = "edge-caching/reverse-proxies-and-cdns.md" },
+    { "Analytics beacon" = "edge-caching/beacon-architecture.md" },
+    { "BigPipe Sessionless (optional)" = "edge-caching/big-pipe-sessionless.md" },
   ] },
-  { "6. AI & MCP Governance" = [
-    { "MCP Servers, Tool API & Canvas Page Agent" = "ai-mcp/mcp-and-agents.md" },
+  { "Experimentation and analytics" = [
+    { "Condition Analytics and MVT" = "experimentation/analytics-and-mvt.md" },
+    { "Choosing how conversions are attributed" = "experimentation/choosing-attribution.md" },
+    { "Conversions with ECA" = "experimentation/eca-conversions.md" },
+    { "External adapters" = "experimentation/external-adapters.md" },
+    { "Google Analytics 4" = "experimentation/adapters/ga4.md" },
+    { "GrowthBook" = "experimentation/adapters/growthbook.md" },
+    { "Matomo" = "experimentation/adapters/matomo.md" },
+    { "Umami" = "experimentation/adapters/umami.md" },
+    { "PostHog" = "experimentation/adapters/posthog.md" },
   ] },
-  { "7. Manual QA & Checkpoints" = [
-    { "Consolidated Checkpoints 1–3" = "qa/checkpoints.md" },
+  { "AI and MCP" = [
+    { "MCP servers and the page agent" = "ai-mcp/mcp-and-agents.md" },
+    { "Tool reference" = "ai-mcp/tool-reference.md" },
   ] },
-  { "Architecture Decisions (ADRs)" = [
+  { "Use cases" = [
+    { "Use cases and playbooks" = "use-cases/index.md" },
+  ] },
+  { "Help" = [
+    { "Troubleshooting" = "help/troubleshooting.md" },
+    { "Glossary" = "help/glossary.md" },
+    { "Releases and contributing" = "help/releases-and-contributing.md" },
+    { "Manual QA checkpoints" = "qa/checkpoints.md" },
+  ] },
+  { "Architecture decisions" = [
     { "Overview" = "decisions/index.md" },
-    { "ADR-001: Why Boolean-Returning ECA Models Are Non-Priority" = "decisions/adr-001-boolean-eca-models.md" },
-    { "ADR-002: JsonLogic (v1) Over CEL for Portable Conditions" = "decisions/adr-002-jsonlogic-over-cel.md" },
-    { "ADR-003: Deferring the Hardened Beacon Micro-Endpoint" = "decisions/adr-003-hardened-beacon-deferral.md" },
-    { "ADR-004: Human-in-the-Loop Publishing & Zero Autonomous Promotion" = "decisions/adr-004-human-in-the-loop-publishing.md" },
+    { "ADR-001: Boolean-returning ECA models" = "decisions/adr-001-boolean-eca-models.md" },
+    { "ADR-002: JsonLogic over CEL" = "decisions/adr-002-jsonlogic-over-cel.md" },
+    { "ADR-003: The hardened beacon" = "decisions/adr-003-hardened-beacon-deferral.md" },
+    { "ADR-004: Human-in-the-loop publishing" = "decisions/adr-004-human-in-the-loop-publishing.md" },
+    { "ADR-005: Condition Group semantics" = "decisions/adr-005-condition-group-semantics.md" },
+    { "ADR-006: Vendor-neutral analytics sinks" = "decisions/adr-006-vendor-neutral-sinks.md" },
+    { "ADR-007: Where seen variants are stored" = "decisions/adr-007-seen-variant-storage.md" },
+    { "ADR-008: Asynchronous Mautic lookup" = "decisions/adr-008-mautic-async-lookup.md" },
+    { "ADR-009: Depending on Mautic Audiences" = "decisions/adr-009-mautic-audiences-dependency.md" },
+    { "ADR-010: Canvas agent delegation" = "decisions/adr-010-canvas-agent-delegation.md" },
+  ] },
+  { "Background research" = [
+    { "About this research" = "background/index.md" },
+    { "CMS personalization landscape" = "background/cms-personalization-landscape.md" },
+    { "Website personalization landscape" = "background/website-personalization-landscape.md" },
+    { "Drupal analytics roadmap" = "background/drupal-analytics-roadmap.md" },
   ] },
   { "Tags" = "tags.md" },
 ]
