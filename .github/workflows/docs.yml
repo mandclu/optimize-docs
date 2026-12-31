@@ -24,6 +24,36 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check for references to private planning notes
+        run: |
+          # Tracked files are read by people who can't see private planning notes.
+          # Fail on links to such notes, on their step and decision IDs, and on their
+          # phase and wave numbers. Write the reason itself, or link to the docs site.
+          # The runner may own the clone under another user.
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
+          b='(^|[^[:alnum:]_-])'
+          e='([^[:alnum:]_-]|$)'
+          note='(PLAN|FINDINGS|HANDOFF|BEACON_SPIKE)[A-Z_-]*[.]md'
+          dir='(^|[^[:alnum:]_./-])/?([[:alnum:]_-]+/|[.][.]?/)*plan[s]/'
+          step='(X|CA|PC|VA|VAM|VAE|CCC|CCE|MVT|AD|ECA|DM|GEO|GB|MAU|GA4|EDGE|OPT|DEMO|AI|PH|WS|DOC|R|F|T|S|A|Q|O)-((R|T|S|ECA|GEO)-?)?[0-9]{1,2}[a-z]?'
+          topic='((CCC|PC|VA|CA)-DOC|DOC-[A-Z]|WS-[A-Z])'
+          decision='([Dd]ecisions? D[0-9]+|D(1[3-9]|2[0-9]))'
+          bracket='[(]D[1-7][,;)]'
+          stage='(Phase|PHASE|Wave|WAVE|(^|[^a-z])(phase|wave))[ -]?[0-9]'
+          code=0
+          git grep -nIE "$note|$dir|$b($step|$topic|$decision)$e|$bracket|$stage" -- ':(exclude,glob)**/.gitignore' || code=$?
+          if [ "$code" -gt 1 ]; then
+            echo "The search failed." >&2
+            exit "$code"
+          fi
+          if git ls-files | grep -E "$note\$|(^|/)plan[s]/"; then
+            code=0
+          fi
+          if [ "$code" -eq 0 ]; then
+            echo "Remove the references to private planning notes listed above." >&2
+            exit 1
+          fi
+          echo "No references to private planning notes."
       - uses: actions/configure-pages@v6
         if: github.event_name == 'push'
       - uses: actions/setup-python@v6

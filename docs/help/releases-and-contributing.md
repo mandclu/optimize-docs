@@ -58,7 +58,7 @@ Say:
 
 Leave out API keys, cookies and visitor data.
 
-**Security problems** don't go in a public issue. [Report them to the Drupal security team](https://www.drupal.org/drupal-security-team/report-a-security-issue), which will say how to continue.
+**Security problems** don't go in a public issue. [Report them to the Drupal security team](https://www.drupal.org/security-team/report-issue), which will say how to continue.
 
 ## Contribute code
 
@@ -67,6 +67,7 @@ The code is on Drupal's GitLab, at `https://git.drupalcode.org/project/<module>`
 - Target the branch `1.0.x`.
 - Follow Drupal's coding standards.
 - Add a test. The pipeline of the merge request runs the tests and the code checks.
+- Give reasons in the code or the documentation, not by a step number or a link to private notes. The pipeline refuses those.
 - Keep [the decisions](../decisions/index.md) in mind. A change that goes against one needs a discussion first.
 
 ## Improve this documentation
