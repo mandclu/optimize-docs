@@ -153,7 +153,7 @@ drush pm:install condition_analytics_mvt_tools
 
 ## `optimize_ai`
 
-It adds the AI, AI Agents and AI Context modules, the AI submodule of Canvas, an MCP server bridge, and the tools of Canvas Conditional Container, Condition Analytics and Visitor Attributes. Content editors get permission to create and edit Canvas pages, and to use the assistant. That permission [also opens two settings forms](../ai-mcp/mcp-and-agents.md#install).
+It adds the AI, AI Agents and AI Context modules, the AI submodule of Canvas, an MCP server bridge, and the tools of Canvas Conditional Container, Condition Analytics and Visitor Attributes. Content editors get permission to create and edit Canvas pages, and to use the assistant. That permission [also opens two settings forms](../ai-mcp/canvas-assistant.md#install).
 
 It doesn't choose an AI provider. Install and configure one yourself. See [Set it up](../ai-mcp/canvas-assistant.md#set-it-up).
 
