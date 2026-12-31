@@ -103,7 +103,7 @@ A Conditional Container has groups of rules. Each rule names a visibility provid
 | :--- | :--- | :--- |
 | `context` | The Context's conditions are met | `canvas_conditional_container` |
 | `ab_split_test` | The visitor is in this arm of an experiment | `condition_analytics` |
-| `mautic_segment` | The visitor is in the Mautic segment | `visitor_attributes_mautic` |
+| `mautic_segment` | The visitor is in the audience, which stands for a Mautic segment or tag | `visitor_attributes_mautic` |
 | `growthbook` | The GrowthBook feature or variation applies | `condition_analytics_growthbook` |
 | `posthog` | The PostHog flag or variant applies | `condition_analytics_posthog` |
 

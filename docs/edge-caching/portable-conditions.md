@@ -8,7 +8,7 @@ tags:
 
 # Portable Conditions and Cloudflare Workers
 
-**Status:** Available. The Cloudflare Worker is tested in Node.js, not yet in a Cloudflare account, so test your own deployment before you rely on it.
+**Status:** Available. The Cloudflare Worker is tested in Node.js and on a local machine with Wrangler, not yet in a Cloudflare account, so test your own deployment before you rely on it.
 
 When Drupal chooses content for a visitor, the page can't be stored in a cache that everyone shares. Portable Conditions (`portable_conditions`) moves that choice to a place after the cache or in front of it: the visitor's **browser**, or a **Cloudflare Worker**. It translates the rules of your Contexts into a format that both can evaluate.
 
@@ -157,7 +157,9 @@ Things that follow from this design:
 You need a Cloudflare account with Workers, the site's domain on Cloudflare, and Cloudflare's tool [Wrangler](https://developers.cloudflare.com/workers/wrangler/).
 
 !!! note "Not tested in a Cloudflare account"
-    The settings in Drupal and the names below were checked in the code, and the commands in Cloudflare's documentation. The deployment as a whole wasn't run. Try it on a test domain.
+    The settings in Drupal and the names below were checked in the code, and the commands in Cloudflare's documentation. The Worker was started on a local machine with Wrangler and served a personalized page from its cache, but it wasn't deployed. Try it on a test domain.
+
+    The Worker in release 1.0.0-beta2 of the module doesn't start: Cloudflare's runtime refuses it with the error `Incorrect type for map entry 'OUTCOME_KEYS_HEADER'`. Update the module, and copy the `edge/cloudflare` directory again.
 
 1. **Give pages a cache lifetime.** At `/admin/config/development/performance`, set **Browser and proxy cache maximum age**. On a new site it is 0, and then **nothing is stored at the edge**.
 

@@ -39,7 +39,7 @@ Contexts, Condition Groups and Conditional containers. Installed by the Optimize
 
 ## visitor_attributes_tools
 
-The settings of Visitor Attributes. Installed by the Optimize AI recipe.
+The settings of Visitor Attributes. Installed by the Optimize AI recipe. The personalization agent uses these tools in Canvas too, with or without Mautic.
 
 | Tool | Purpose | Type | Permission | Inputs | Output |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -90,4 +90,4 @@ The connection to Mautic. Installed by the Optimize Mautic recipe.
 | Tool | Purpose | Type | Permission | Inputs | Output |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `mautic_check_connection` | Checks the credentials, webhook, consent settings and connection. Shows no secrets or contacts | Read | `administer visitor attributes` or `administer mautic audiences` or `administer advanced mautic integration` or `administer contexts` or `use contexts in conditional containers` | None | `healthy`, `credentials_configured`, `webhook_secret_configured`, `consent_parity_ok`, `va_consent_mode`, `mautic_consent_callback_configured`, `circuit_breaker_open`, `circuit_breaker_failures`, `circuit_breaker_last_reason`, `api_reachable`, `api_status`, `issues` |
-| `mautic_list_segments` | Lists the known segments and tags | Read | `administer visitor attributes` or `administer mautic audiences` or `administer contexts` or `use contexts in conditional containers` | `kind`, `search`, `page`, `limit` | `items`, `total`, `page`, `limit`, `total_pages`, `has_more`, `segments_available`, `tags_available` |
+| `mautic_list_segments` | Lists the known segments and tags. For each, `reference` is the audience to use in a rule. It is empty until you [define an audience](../site-building/visitor-attributes-and-mautic.md#mautic) for that segment or tag | Read | `administer visitor attributes` or `administer mautic audiences` or `administer contexts` or `use contexts in conditional containers` | `kind`, `search`, `page`, `limit` | `items`, `total`, `page`, `limit`, `total_pages`, `has_more`, `segments_available`, `tags_available` |

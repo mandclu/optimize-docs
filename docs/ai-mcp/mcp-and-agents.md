@@ -31,12 +31,19 @@ composer require 'drupal/optimize_ai:^1.0@beta'
 drush recipe ../recipes/optimize_ai
 ```
 
-It installs the modules, makes the Drupal Canvas Page Agent the main agent of Canvas AI, and lets content editors use Contexts in rules. It doesn't choose an AI provider. Do that yourself:
+It installs the modules, makes the Drupal Canvas Page Agent the main agent of Canvas AI, and lets content editors use the assistant, and Contexts in rules. It doesn't choose an AI provider. Do that yourself:
 
 1. Install a provider module, such as [Anthropic](https://www.drupal.org/project/ai_provider_anthropic) or [OpenAI](https://www.drupal.org/project/ai_provider_openai), and store its API key with the Key module.
 2. At `/admin/config/ai/settings`, choose it as the default for **Chat with Tools/Function Calling**.
 
 The model must support tool calling. A small model makes simpler pages and more mistakes.
+
+Editors see the assistant because the recipe gives their role the permission **Use Drupal Canvas AI**. Consider what else it allows:
+
+- Editors send prompts to your AI provider, which may cost money.
+- They can save two forms that apply to the whole site: `/admin/config/ai/canvas-ai-settings` and `/admin/config/ai/canvas-ai-agent-selection`.
+
+They can't change the AI provider or create code components. If only administrators should use the assistant, remove the permission from the role. If you applied the recipe before it gave this permission, apply it again, or give the permission yourself.
 
 The tools for multivariate tests and GrowthBook aren't included:
 

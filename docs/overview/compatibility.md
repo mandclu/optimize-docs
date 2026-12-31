@@ -77,7 +77,7 @@ The automated tests use stand-ins for these services. They check what the module
 | **Matomo** | A Matomo server. The [Matomo](https://www.drupal.org/project/matomo) module is optional | Matomo module 1.26.0 | Yes, but the Matomo module doesn't declare it |
 | **Umami** | An Umami server or Umami Cloud | Stand-in | Yes |
 | **PostHog** | PostHog Cloud or your own server | Stand-in | Yes |
-| **Cloudflare Workers** | A Cloudflare account; `jwadhams/json-logic-php` `^1.5` | The Worker's own tests in Node.js, not a deployed Worker | Yes |
+| **Cloudflare Workers** | A Cloudflare account; `jwadhams/json-logic-php` `^1.5` | The Worker's own tests in Node.js, and Wrangler on a local machine; not a deployed Worker | Yes |
 | **Redis,** for the [fast beacon](../edge-caching/beacon-architecture.md) | The PHP Redis extension | In the local test setup | Yes |
 
 ### AI tools
