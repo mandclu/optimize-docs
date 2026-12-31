@@ -33,19 +33,21 @@ Not sure? Start without an adapter. The [leaderboard in Drupal](analytics-and-mv
 They send data in two ways:
 
 - **From the visitor's browser,** after consent: one event per experiment shown, with the visitor ID that the tool itself uses. These are the events to analyze experiments with.
-- **From the server, when cron runs:** totals of how often each variant was shown, and conversions. Neither is linked to a visitor. Use them to check volumes, never to calculate conversion rates.
+- **From the server, when cron runs:** totals of how often each variant was shown, and conversions. The totals aren't linked to a visitor: use them to check volumes, never to calculate conversion rates. A conversion goes to GA4 and PostHog with the ID that the tool gave the visitor, if there is one.
 
 They also have in common:
 
 - **Off by default.** Each has a checkbox to turn on sending, on its own settings page under `/admin/config/services/condition-analytics/`.
 - **Consent.** Without it nothing is sent, unless the table says that counting is optional and you choose it. When a visitor withdraws consent, the tracking on the page stops and the adapter's cookie is deleted. Consent is that of Visitor Attributes: see [Consent and GDPR](../privacy/consent-and-gdpr.md).
-- **No personal data.** IP addresses, user agents and email addresses are never sent by the server, and Drupal never stores the tool's visitor IDs.
+- **No personal data.** IP addresses, user agents and email addresses are never sent by the server, and Drupal keeps the tool's visitor ID only with a conversion that waits for cron, for a visitor who agreed.
 - **Failures don't break pages.** They are logged on the `condition_analytics` channel, at most once every five minutes.
 - **Links.** The GrowthBook, Matomo, Umami and PostHog adapters add a column to the leaderboard with links to the tool.
 
-!!! warning "Known problems with the conversions from the server"
-    - They reach GA4 and PostHog without the visitor's ID. To analyze an experiment there, use a conversion that the tool records itself, in the browser: a GA4 key event or a PostHog event or action.
-    - A Commerce order is reported when the cart is created, not when the order is placed. Use the Drupal reports for orders.
+!!! note "Update the adapters together with Condition Analytics"
+    Up to Condition Analytics 1.0.0-beta5, and the GA4 and PostHog adapters 1.0.0-beta3, a conversion from the server had no visitor ID or a wrong one, no campaign, and an order counted when its cart was created. Update Condition Analytics first, then the adapters. Leave conversions from before the update out of reports by user or by campaign.
+
+!!! warning "Known problem: Umami gets the address of the cron request"
+    If cron runs through its web address, Umami's events have that address as their page, and it contains the site's cron key. Run cron with Drush instead. If someone else hosts your Umami, change the cron key afterwards.
 
 ## Keep secrets out of configuration
 

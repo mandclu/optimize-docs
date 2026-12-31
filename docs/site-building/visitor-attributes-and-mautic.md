@@ -137,17 +137,11 @@ Mautic 7.2 splits its script in two, and this module loads them separately:
 
 | | Before consent | After consent |
 | :--- | :--- | :--- |
-| `mautic-essential.js` | **Loaded** from your Mautic server, with tracking off | Loaded |
+| `mautic-essential.js` | Loaded from your Mautic server, with tracking off, **unless Advanced Mautic Integration waits for consent** | Loaded |
 | `mtc.js`, the tracker | Not loaded | Loaded. It sets Mautic's cookies and sends one page view. |
 
-!!! important "The first script is a request to Mautic before consent"
-    It sets no tracking cookie, but your Mautic server receives the request, with the visitor's IP address, as any web server does. If you don't want that, turn the scripts off:
-
-    ```bash
-    drush config:set visitor_attributes_mautic.settings split_scripts.enabled false
-    ```
-
-    Tracking is then up to Advanced Mautic Integration alone.
+!!! important "No request to Mautic before consent"
+    `mautic-essential.js` sets no tracking cookie, but loading it is a request: your Mautic server receives the visitor's IP address, as any web server does. Turn on **Load the tracker only after the visitor consents** in Advanced Mautic Integration (the `optimize_mautic` recipe does), and nothing is requested from Mautic until the visitor agrees. Visitor Attributes: Mautic 1.0.0-beta3 and earlier loaded this script before consent anyway.
 
 Advanced Mautic Integration has a tracker too. While its option **Load the tracker only after the visitor consents** is off, it loads `mtc.js` for **every** visitor, whatever they chose. The status report warns about this.
 

@@ -52,8 +52,10 @@ The reports are at **Reports** (`/admin/reports/condition-analytics`):
 
 **A high share of Default views** means that the rules are narrower than you thought, or that they never match.
 
-!!! note "Known limitation"
-    The **UTM Campaign** column of the last report is currently empty. The audience column works, for sites that use [audiences](../site-building/visitor-attributes-and-mautic.md).
+The campaign is the visitor's **first** one. A campaign that isn't in your allowed list shows as `other`. The audience column is for sites that use [audiences](../site-building/visitor-attributes-and-mautic.md).
+
+!!! note "Older rows have no campaign"
+    Condition Analytics 1.0.0-beta5 and earlier recorded no campaign, and counted a Commerce order when its cart was created. The next release fixes both for new conversions. What is already recorded doesn't change.
 
 **Export.** The reports have **Export CSV** and **Export JSON** buttons, for the last 30 days per day. Add `?days=90`, `?granularity=hour` or `?container_id=…` to the address for something else, up to 365 days.
 
@@ -143,6 +145,9 @@ Condition Analytics MVT (`condition_analytics_mvt`) tests several things on a pa
 2. In Canvas, put an **MVT Container** around the section, and enter your weekly visitors, conversion rate and the smallest effect that matters.
 3. In it, place one **MVT Experiment** for each thing you test.
 4. In each experiment, place an **MVT Variant** per version, with a weight. The **first variant is the baseline**, and what visitors without consent see.
+
+!!! warning "Use at most three experiments in one container"
+    A combination is stored as a list of variant IDs, and only three of Canvas's IDs fit. With four or more experiments visitors still see their variants, but the results are wrong. In browser mode nothing is counted. Otherwise part of the counts is missing, and cron logs a database error. Nothing in the editor or the reports warns you.
 
 To test one property of a component, such as the headline of a hero, name that property in the experiment's **Factor props**. The [operator guide](https://git.drupalcode.org/project/condition_analytics_mvt/-/blob/1.0.x/docs/mvt-guide.md) explains this and the browser mode.
 

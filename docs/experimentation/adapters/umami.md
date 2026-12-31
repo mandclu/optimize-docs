@@ -45,7 +45,10 @@ There is no secret to protect.
 | `condition_analytics_exposure` | Server | `container_id`, `variant_id`, `is_fallback`, `count` |
 | `condition_analytics_conversion` | Server | `container_id`, `variant_id`, `entity_type`, `utm_campaign` |
 
-`utm_campaign` is currently always empty.
+`utm_campaign` is the visitor's first campaign, or empty.
+
+!!! warning "Events from the server have the address of the cron request"
+    If cron runs through its web address, that address is sent as the page of the event, and it contains the site's cron key. Run cron with Drush instead.
 
 ## Visitors without consent
 

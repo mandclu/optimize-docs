@@ -73,7 +73,7 @@ With an analytics adapter, look in the tool itself for `experiment_viewed` from 
 
 | Do this | Expect |
 | :--- | :--- |
-| Profile B: open a page | No request for the tracker, `mtc.js`. Unless you [turned it off](../site-building/visitor-attributes-and-mautic.md#mautics-tracking-script-and-consent), `mautic-essential.js` is requested, with tracking off |
+| Profile B: open a page | No request to Mautic, if [Advanced Mautic Integration waits for consent](../site-building/visitor-attributes-and-mautic.md#mautics-tracking-script-and-consent) |
 | Profile A: do something that puts the contact in a segment, and wait for Mautic to update it | The variant for that segment, on a later page view |
 | Stop Mautic, or enter a wrong address for it, and open the page as a new visitor | Default, without an error or a long wait |
 | Read the log afterwards | A message about the failure, without the visitor's data |

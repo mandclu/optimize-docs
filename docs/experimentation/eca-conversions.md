@@ -95,8 +95,5 @@ Use **Visitor: get attribute** when you store a value. A `[visitor:…]` token i
 ## What was tested
 
 - **Webform submissions and user registrations** have automated tests with the real modules.
-- **Commerce orders haven't been tested with a real Commerce checkout.** The automated tests use a stand-in for the order and the events that Commerce's workflow sends. Place a test order, and check the **Conversion Attribution** report, before you rely on it.
+- **Commerce orders** were tested with a real Commerce 3 checkout, by a guest: a product in the cart doesn't count, and a placed order counts once. The automated tests use a stand-in for the order.
 - **ECA Webform and Commerce models** are described from how those modules work. The example recipe covers user accounts only.
-
-!!! note "External tools count orders earlier"
-    Drupal's own reports count an order when it is placed. The conversion event that Condition Analytics passes to the [adapters](external-adapters.md) is currently sent when the order is first saved, which is when the cart is created. Don't read order conversions from an external tool until that is fixed.

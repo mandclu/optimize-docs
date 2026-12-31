@@ -52,7 +52,7 @@ Then go to `/admin/config/services/condition-analytics/ga4`:
 | `personalization_exposure` | Server | `container_id`, `variant_id`, `is_fallback`, `count` |
 | `personalization_conversion` | Server | `container_id`, `variant_id`, `entity_type`, `utm_campaign` |
 
-`utm_campaign` is currently always empty.
+`utm_campaign` is the visitor's first campaign, or empty.
 
 The server's exposure events all belong to one made-up client, `condition_analytics.aggregate`. Leave it out of reports about users.
 
@@ -62,8 +62,10 @@ The rule that matched is never sent. It has too many different values: GA4 group
 
 An event from the server doesn't belong to a session unless it carries the visitor's GA4 IDs. After consent, a small script copies them from Google's tag into the cookie `ca_ga4_bridge`, so that Drupal can add them to conversions. It needs Google's tag on the page, directly or through Google Tag Manager.
 
-!!! warning "The bridge doesn't reach the conversions yet"
-    Conversions are sent when cron runs, and the visitor's cookie isn't available then. `personalization_conversion` therefore arrives with a random client ID and no session. To compare the versions of an experiment in GA4, use `experiment_viewed` with a key event that GA4 records in the browser, such as a form submission.
+Drupal reads the cookie when the visitor converts, and cron sends the event with those IDs. A visitor without the cookie gets a random client ID and no session.
+
+!!! tip "Run cron often"
+    GA4 counts the event at the time it arrives. If cron doesn't run for 72 hours, or the visitor withdraws consent first, the conversion is sent without the visitor's IDs.
 
 ## Test it
 

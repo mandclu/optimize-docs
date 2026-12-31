@@ -101,6 +101,8 @@ Outside tools also set cookies of their own, such as `_ga`, Matomo's, PostHog's 
 | Log of paused tests | No | 365 days, or longer if you keep counts longer |
 | Marks that prevent counting a visitor twice | A keyed hash of the random ID, which can't be traced back without the site's secret | About 5 minutes |
 | Batches already processed | No | 7 days |
+| Conversions waiting to be sent to GA4 or PostHog | Yes, for visitors who agreed: the ID the tool gave them | Until cron runs. After 72 hours, or if the visitor withdraws consent, they are sent without the ID. |
+| Hashes of the tool's ID for visitors who withdrew consent | A hash | 72 hours |
 
 The 90 days are the setting **Summary data retention** (`retention_days`), from 1 to 3650 days. Cron deletes older rows, so cron has to run.
 
@@ -147,7 +149,7 @@ What the visitor's browser loads from elsewhere, with a consent manager:
 
 | Tool | Before consent | After consent | On withdrawal |
 | :--- | :--- | :--- | :--- |
-| **Mautic** | `mautic-essential.js`, from your Mautic server, with tracking off. [Can be turned off.](../site-building/visitor-attributes-and-mautic.md#mautics-tracking-script-and-consent) | `mtc.js`, the tracker | Tracking stops, and Klaro deletes the cookies |
+| **Mautic** | Nothing, if [Advanced Mautic Integration waits for consent](../site-building/visitor-attributes-and-mautic.md#mautics-tracking-script-and-consent). Otherwise its scripts. | `mautic-essential.js` and `mtc.js`, the tracker | Tracking stops, and Klaro deletes the cookies |
 | **Google Analytics 4** | Nothing | Google's `gtag.js`, only if you set `gtag_enabled`. It is off by default, for sites that load Google's tag in another way. | Google Analytics is told that consent is denied, and turned off for the page |
 | **Matomo** | With the Matomo module, its script loads, and is told to wait for consent. In `cookieless` mode it may count without cookies. | Tracks | Told to forget the consent |
 | **PostHog** | Nothing | PostHog's script, only if you set `attach_tracker`. It is off by default. | Opts out and resets |
@@ -162,7 +164,7 @@ Three notes:
 
 If the consent mode is **No consent required**, these scripts load for everyone.
 
-Drupal can also send totals to these tools from cron. Those contain no visitor ID, and the visitor's browser isn't involved. See [External adapters](../experimentation/external-adapters.md).
+Drupal can also send totals and conversions to these tools from cron. The visitor's browser isn't involved. The totals contain no visitor ID. A conversion of a visitor who agreed goes to GA4 and PostHog with the ID from the tool's own cookie. See [External adapters](../experimentation/external-adapters.md).
 
 The reports for your team draw charts with Chart.js, which their browser downloads from unpkg.com unless the library is on your site. Visitors don't load it.
 
