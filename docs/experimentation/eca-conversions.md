@@ -87,7 +87,9 @@ Use **Visitor: get attribute** when you store a value. A `[visitor:…]` token i
 
 **For a Webform submission**, the values aren't entity fields. A separate project, [ECA Webform](https://www.drupal.org/project/eca_webform), can set them. Check that its release supports your version of ECA.
 
-**For an order**, copy the values while the customer is still in checkout. A message from the payment provider doesn't come from the customer's browser, so it carries no cookie: a model that runs then finds nothing. For the same reason, an order that is placed by such a message isn't counted.
+**For an order**, copy the values while the customer is still in checkout. A message from the payment provider doesn't come from the customer's browser, so it carries no cookie: a model that runs then finds nothing. For the same reason, an order that is placed by such a message isn't counted as a conversion, also when the customer returns to the site later.
+
+**When staff place a customer's order** in the admin pages, the conversion goes to the variants that the staff member saw, not the customer.
 
 !!! warning "Never grant anything because of an attribute"
     Anyone can put `?utm_campaign=partner` in an address. Don't use these conditions to give a role, a discount or access.
@@ -95,5 +97,5 @@ Use **Visitor: get attribute** when you store a value. A `[visitor:…]` token i
 ## What was tested
 
 - **Webform submissions and user registrations** have automated tests with the real modules.
-- **Commerce orders** were tested with a real Commerce 3 checkout, by a guest: a product in the cart doesn't count, and a placed order counts once. The automated tests use a stand-in for the order.
+- **Commerce orders** were tested with a real Commerce 3 checkout, by a guest: a product in the cart doesn't count, and a placed order counts once. With an off-site payment, the order counts when the customer returns to the site and pays, but not when the provider's message arrives first. The automated tests use a stand-in for the order.
 - **ECA Webform and Commerce models** are described from how those modules work. The example recipe covers user accounts only.
