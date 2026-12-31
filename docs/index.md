@@ -6,25 +6,36 @@ tags:
 
 # Drupal Optimize Documentation
 
-**Drupal Optimize** is a consent-first, cache-safe, zero-warehouse personalization and experimentation stack built natively on **Drupal Canvas**, **Context**, **Visitor Attributes**, **Portable Conditions**, and **Condition Analytics**.
+**Drupal Optimize** personalizes Drupal Canvas pages, tests variations and reports what works, inside Drupal. Editors choose which visitors see which version of a component. Drupal remembers only a few facts about a visitor, with their consent, and counts results without storing who they are.
 
-Instead of forcing teams into monolithic enterprise DXPs or warehouse-only experimentation platforms, Drupal Optimize separates visual variant authoring, privacy-first visitor traits, portable `JsonLogic` rule execution, consent-gated analytics, and governed AI/MCP workflows into cleanly decoupled layers.
+You can start with one recipe and no outside service. Mautic audiences, evaluation at the CDN, multivariate tests, AI tools and connections to Google Analytics 4, GrowthBook, Matomo, Umami and PostHog are separate modules to add when you need them.
 
-## Choose Your Guide by Role
+New here? Begin with [Getting started](getting-started.md).
 
-| Role | Start Here | Key Modules & Recipes |
-| :--- | :--- | :--- |
-| **Solution Architects & Evaluators** | [Architecture & Privacy Invariants](overview/architecture.md) | Layered stack, privacy invariants, [Architecture Decisions (ADRs)](decisions/index.md) |
-| **Editors & Marketers** | [Canvas Personalization & Sentence Builder](authoring/canvas-personalization.md) | `canvas_conditional_container`, Condition Groups, Sentence Builder, A/B/n weights |
-| **Drupal Site Builders** | [Recipes & Installation](site-building/recipes-and-installation.md) & [Visitor Attributes & Mautic](site-building/visitor-attributes-and-mautic.md) | `recipes/optimize*`, `visitor_attributes`, `visitor_attributes_klaro`, `visitor_attributes_mautic`, `optimize_demo` |
-| **DevOps & Performance Engineers** | [Portable Conditions & Cloudflare Workers](edge-caching/portable-conditions.md) & [Hardened Analytics Beacon](edge-caching/beacon-architecture.md) | `portable_conditions`, `FACT_CATALOG`, Browser mode, Cloudflare Workers, PHP/Redis beacon |
-| **Growth & Analytics Engineers** | [Condition Analytics & MVT](experimentation/analytics-and-mvt.md) & [External Adapters](experimentation/external-adapters.md) | `condition_analytics`, `visitor_attributes_eca`, `condition_analytics_mvt`, GrowthBook, GA4, Matomo, Umami, PostHog |
-| **AI Engineers & Site Admins** | [MCP Servers, Tool API & Canvas Page Agent](ai-mcp/mcp-and-agents.md) | `*_tools` submodules, Claude Desktop STDIO & `/mcp` OAuth, `drupal_canvas_page_agent`, `SKILL.md` |
-| **QA Engineers & Contributors** | [Consolidated Checkpoints 1–3](qa/checkpoints.md) | End-to-end verification runbooks across Waves 1–7 |
+## Find your guide
 
-## Three Non-Negotiable Invariants
+| You want to | Read |
+| :--- | :--- |
+| **Install it and personalize a first page** | [Getting started](getting-started.md) |
+| **Create variants and choose who sees them** | [Personalize a Canvas page](authoring/canvas-personalization.md), [Contexts and conditions](authoring/contexts.md) |
+| **Choose recipes and configure a site** | [Recipes and installation](site-building/recipes-and-installation.md), [Visitor Attributes and Mautic](site-building/visitor-attributes-and-mautic.md), [GeoIP](site-building/geoip.md), [Token conditions](site-building/token-conditions.md) |
+| **Meet privacy requirements** | [Consent and GDPR](privacy/consent-and-gdpr.md) |
+| **Keep pages fast behind a CDN** | [Reverse proxies, Varnish and CDNs](edge-caching/reverse-proxies-and-cdns.md), [Portable Conditions and Cloudflare Workers](edge-caching/portable-conditions.md), [Analytics beacon](edge-caching/beacon-architecture.md) |
+| **Run experiments and read reports** | [Condition Analytics and MVT](experimentation/analytics-and-mvt.md), [Choosing how conversions are attributed](experimentation/choosing-attribution.md), [Conversions with ECA](experimentation/eca-conversions.md) |
+| **Send results to another tool** | [External adapters](experimentation/external-adapters.md) |
+| **Work with an AI assistant** | [MCP servers and the page agent](ai-mcp/mcp-and-agents.md), [Tool reference](ai-mcp/tool-reference.md) |
+| **Get ideas for what to build** | [Use cases and playbooks](use-cases/index.md) |
+| **Solve a problem or look up a word** | [Troubleshooting](help/troubleshooting.md), [Glossary](help/glossary.md) |
+| **Evaluate or extend it** | [Architecture](overview/architecture.md), [Compatibility](overview/compatibility.md), [Architecture decisions](decisions/index.md), [Background research](background/index.md) |
+| **Test it or contribute** | [Manual QA checkpoints](qa/checkpoints.md), [Releases and contributing](help/releases-and-contributing.md) |
 
-!!! danger "Security & Privacy Contract"
-    1. **Never for Access Control:** Visitor attributes, query parameters, cookies, Mautic segments, and portable rules can all be spoofed by visitors. Never use them to restrict private content, grant roles, or enforce security boundaries.
-    2. **Consent Before Capture:** `visitor_attributes` blocks all trait capture, GeoIP lookups, and audience resolution until a consent mode (such as `visitor_attributes_klaro` with `cookie` storage) is configured and evaluated.
-    3. **Zero Raw PII Persistence:** `condition_analytics` summary tables, queues, and rate-limiters never persist visitor IP addresses, `User-Agent` strings, or personal identifiers.
+## Three rules that never change
+
+!!! danger "Security and privacy"
+    1. **Never use personalization for access control.** Visitors can fake query strings, cookies and browser details, and can read rules that run in the browser. Never use them to protect content, grant roles or enforce a security boundary.
+    2. **No consent, no storage.** Until you choose how consent works, nothing about a visitor is used or stored. When a consent tool manages it, values are stored only after the visitor agrees.
+    3. **No personal data in analytics.** Condition Analytics keeps counts. It doesn't store IP addresses, browser user agents or visitor IDs. For the details, see [Architecture](overview/architecture.md#three-rules-that-never-change).
+
+## Status words
+
+Pages say how finished a feature is: **Available** is built, tested and supported. **Experimental** works, but depends on something unreleased or hasn't been proven in real use. **Planned** isn't built. The architecture page has the [known limitations](overview/architecture.md#known-limitations) and the [planned list](overview/architecture.md#planned).

@@ -4,6 +4,6 @@ title: Tags
 
 # Tags
 
-Browse guides and Architectural Decision Records by module or topic.
+Browse the guides and architecture decisions by module or topic.
 
 [TAGS]
