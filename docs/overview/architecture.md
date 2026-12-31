@@ -292,7 +292,7 @@ visitor_attributes_example, visitor_attributes_eca_example
 - **Multivariate tests cover one place on the page.** Elements in different regions can't share a test.
 - **MVT readiness doesn't check segments.** Whether a winner loses in some segment is reported as not available.
 - **AI tools work with one Canvas agent,** `drupal_canvas_page_agent`, and a long request runs as one HTTP request, so a proxy can time it out.
-- **Multivariate tests count up to three experiments.** With more in one container the results are wrong: see [Multivariate tests](../experimentation/analytics-and-mvt.md).
+- **Multivariate tests have at most 16 experiments and 256 combinations.** The preview in Canvas warns about a larger one: see [Multivariate tests](../experimentation/analytics-and-mvt.md).
 
 ## Planned
 

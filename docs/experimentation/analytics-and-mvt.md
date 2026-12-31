@@ -146,8 +146,8 @@ Condition Analytics MVT (`condition_analytics_mvt`) tests several things on a pa
 3. In it, place one **MVT Experiment** for each thing you test.
 4. In each experiment, place an **MVT Variant** per version, with a weight. The **first variant is the baseline**, and what visitors without consent see.
 
-!!! warning "Use at most three experiments in one container"
-    A combination is stored as a list of variant IDs, and only three of Canvas's IDs fit. With four or more experiments visitors still see their variants, but the results are wrong. In browser mode nothing is counted. Otherwise part of the counts is missing, and cron logs a database error. Nothing in the editor or the reports warns you.
+!!! note "At most 16 experiments and 256 combinations"
+    Eight experiments with two variants each make 256 combinations. A larger test is shown to visitors, but it can't be measured: the preview in Canvas warns you while you build it. In **Sequential A/B** mode one experiment runs at a time, and there is no limit.
 
 To test one property of a component, such as the headline of a hero, name that property in the experiment's **Factor props**. The [operator guide](https://git.drupalcode.org/project/condition_analytics_mvt/-/blob/1.0.x/docs/mvt-guide.md) explains this and the browser mode.
 
