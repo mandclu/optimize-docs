@@ -18,6 +18,8 @@ Seven things you can do with Optimize. Each has a demo recipe with a ready-made 
 | [Offer for known customers](#offer-for-known-customers) | A link you send them | `/demo-audience` |
 | [Personalizing with an AI assistant](#personalizing-with-an-ai-assistant) | Whatever you ask for | `/demo-ai` |
 
+To choose between them, read [Planning a personalization campaign](../learn/planning-a-campaign.md). Before the two kinds of tests, read [A/B testing basics](../learn/ab-testing-basics.md).
+
 !!! note "Planned: a playbook for each"
     Step-by-step playbooks, with advice on content and on measuring the effect, are **Planned**. Until then, the links below lead to the pages with the steps.
 
@@ -39,7 +41,7 @@ Do more visitors sign up when they see monthly prices, or yearly ones? Half of t
 
 ## Multivariate test
 
-Two headlines and two calls to action make four combinations, and this finds the best one. It needs far more visitors than an A/B test: most sites do better with several A/B tests, one after the other. The demo also has a second test, with too little traffic, that shows the warnings. See [Multivariate tests](../experimentation/analytics-and-mvt.md#multivariate-tests).
+Two headlines and two calls to action make four combinations, and this finds the best one. It needs far more visitors than an A/B test: most sites do better with several A/B tests, one after the other. The demo also has a second test, with too little traffic, that shows the warnings. See [Multivariate and advanced testing](../learn/advanced-testing.md#multivariate-tests) for when to use one, and [how to build it](../experimentation/analytics-and-mvt.md#multivariate-tests).
 
 ## Offer for known customers
 
@@ -47,7 +49,7 @@ You send your best customers an email with a link that ends in `?tier=vip`. They
 
 ## Personalizing with an AI assistant
 
-An editor asks for "a different hero for visitors from the spring campaign", and an AI agent builds the variant as a draft. A person reviews and publishes it. The demo has a plain page to start from, and an account that can edit but not publish. You need an AI provider. See [AI and MCP](../ai-mcp/mcp-and-agents.md).
+An editor asks for "a different hero for visitors from the spring campaign", and an AI agent builds the variant as a draft. A person reviews and publishes it. The demo has a plain page to start from, and an account that can edit but not publish. You need an AI provider. See [Use the AI assistant in Canvas](../ai-mcp/canvas-assistant.md).
 
 ## Try the demos
 

@@ -10,20 +10,21 @@ tags:
 
 You can start with one recipe and no outside service. Mautic audiences, evaluation at the CDN, multivariate tests, AI tools and connections to Google Analytics 4, GrowthBook, Matomo, Umami and PostHog are separate modules to add when you need them.
 
-New here? Begin with [Getting started](getting-started.md).
+New here? Begin with [Getting started](getting-started.md). New to personalization or testing? Read [How personalization works in Drupal](learn/how-personalization-works.md) first. It needs no technical knowledge.
 
 ## Find your guide
 
 | You want to | Read |
 | :--- | :--- |
 | **Install it and personalize a first page** | [Getting started](getting-started.md) |
+| **Learn the ideas behind it, in plain language** | [How personalization works](learn/how-personalization-works.md), [Planning a campaign](learn/planning-a-campaign.md), [A/B testing basics](learn/ab-testing-basics.md), [Reading results](learn/reading-results.md), [Advanced testing](learn/advanced-testing.md), [Growing your program](learn/growing-your-program.md) |
 | **Create variants and choose who sees them** | [Personalize a Canvas page](authoring/canvas-personalization.md), [Contexts and conditions](authoring/contexts.md) |
 | **Choose recipes and configure a site** | [Recipes and installation](site-building/recipes-and-installation.md), [Visitor Attributes and Mautic](site-building/visitor-attributes-and-mautic.md), [GeoIP](site-building/geoip.md), [Token conditions](site-building/token-conditions.md) |
 | **Meet privacy requirements** | [Consent and GDPR](privacy/consent-and-gdpr.md) |
 | **Keep pages fast behind a CDN** | [Reverse proxies, Varnish and CDNs](edge-caching/reverse-proxies-and-cdns.md), [Portable Conditions and Cloudflare Workers](edge-caching/portable-conditions.md), [Analytics beacon](edge-caching/beacon-architecture.md) |
 | **Run experiments and read reports** | [Condition Analytics and MVT](experimentation/analytics-and-mvt.md), [Choosing how conversions are attributed](experimentation/choosing-attribution.md), [Conversions with ECA](experimentation/eca-conversions.md) |
 | **Send results to another tool** | [External adapters](experimentation/external-adapters.md) |
-| **Work with an AI assistant** | [MCP servers and the page agent](ai-mcp/mcp-and-agents.md), [Tool reference](ai-mcp/tool-reference.md) |
+| **Work with an AI assistant** | [Use the AI assistant in Canvas](ai-mcp/canvas-assistant.md), [Connect an AI program over MCP](ai-mcp/connect-over-mcp.md), [Tool reference](ai-mcp/tool-reference.md) |
 | **Get ideas for what to build** | [Use cases and playbooks](use-cases/index.md) |
 | **Solve a problem or look up a word** | [Troubleshooting](help/troubleshooting.md), [Glossary](help/glossary.md) |
 | **Evaluate or extend it** | [Architecture](overview/architecture.md), [Compatibility](overview/compatibility.md), [Architecture decisions](decisions/index.md), [Background research](background/index.md) |

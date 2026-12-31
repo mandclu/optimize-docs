@@ -20,4 +20,4 @@ These three research reports cover personalization and experimentation. They inf
 
 The text is as it was written, apart from formatting and small changes of wording for a public reader. The reports summarize public sources, including vendors' own claims and public reviews. They don't list their sources one by one.
 
-These reports aren't documentation. For what Drupal Optimize does now, read [Architecture](../overview/architecture.md), and for the reasons behind it, [Architecture decisions](../decisions/index.md).
+These reports aren't documentation. For an introduction to personalization and testing, read [Learn the concepts](../learn/how-personalization-works.md). For what Drupal Optimize does now, read [Architecture](../overview/architecture.md), and for the reasons behind it, [Architecture decisions](../decisions/index.md).
