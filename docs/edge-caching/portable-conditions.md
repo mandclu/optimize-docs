@@ -64,7 +64,7 @@ Everything else is server-only. That includes **latest-touch** campaigns, audien
 !!! note "Two of the starter Contexts are server-only"
     **Paid social visitor** and **Newsletter visitor** from the `optimize` recipe use the latest touch. For the edge or the browser, make a Context on the first touch, or on the request parameter `utm_source`.
 
-A developer can make other conditions portable with a translator plugin. The [fact catalog](https://git.drupalcode.org/project/portable_conditions/-/blob/1.0.x/FACT_CATALOG.md) lists all facts, where each is available, and the exact rules for comparing them.
+A developer can make other conditions portable with a translator plugin. The [fact catalog](https://git.drupalcode.org/project/portable_conditions/-/blob/1.0.x/FACT_CATALOG.md) lists all facts, where each is available, and the exact rules for comparing them. Two limits to know: cookies and request headers aren't available in the browser, and no runtime supplies audiences, the region within a country, or the operating system.
 
 ### Country and device
 

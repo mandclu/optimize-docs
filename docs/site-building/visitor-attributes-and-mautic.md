@@ -129,7 +129,7 @@ If Mautic fails, visitors see the Default and the site stays as fast as before. 
 | `split_scripts.enabled` | `true` | Use the [two tracking scripts](#mautics-tracking-script-and-consent) of Mautic 7.2 |
 | `cookie_domain` | empty | The shared domain of Mautic's cookies, such as `.example.com`, so they can be deleted |
 
-[ADR-008](../decisions/adr-008-mautic-async-lookup.md) explains this design.
+[ADR-008](../decisions/adr-008-mautic-async-lookup.md) explains this design, and [ADR-011](../decisions/adr-011-audiences.md) why audiences are yes or no attributes.
 
 ### Mautic's tracking script and consent
 

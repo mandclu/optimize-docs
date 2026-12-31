@@ -33,7 +33,7 @@ If your personalization is made of conditional containers, you gain nothing toda
 1. On a test site, install the version from the issue above. You maintain that patch yourself.
 2. Enable Drupal's **BigPipe** and **Internal Page Cache** modules, which it needs.
 3. At `/admin/config/system/visitor-attributes`, under **Placeholders**, check **Render lazy-built elements that use a visitor attribute as placeholders**. It is off by default.
-4. Keep the setting `seen_variant_mode` of Condition Analytics at `drupal`, or `edge`. In streamed parts it is too late for Drupal to set a cookie, so with other modes the variants seen there may not be recorded.
+4. Keep the setting `seen_variant_mode` of Condition Analytics at `drupal`, or `edge`. In streamed parts it is too late for Drupal to set a cookie. With `server`, the variants seen there aren't recorded, and with `browser_cookie` they are unverified.
 5. Make sure no proxy holds the response back until it is complete. BigPipe sends the header `X-Accel-Buffering: no`, which Nginx follows. Other proxies may need a setting.
 
 What to know:

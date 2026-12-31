@@ -43,7 +43,7 @@ Drupal counts an exposure when it renders a Condition Group. When Internal Page 
 6. Its queue has a maximum length.
 7. No IP address, user agent or visitor ID reaches the tables, the queue, the flood table or the log.
 
-**Then, A and B.** Browser and edge evaluation made fully cached pages possible, so the beacon was built. Both endpoints exist, and a site chooses one:
+**Then, A and B.** Evaluation in the browser made it possible to cache a personalized page for everyone, so the beacon was built. Both endpoints exist, and a site chooses one:
 
 | | Drupal route | Redis script |
 | :--- | :--- | :--- |
@@ -62,6 +62,7 @@ Drupal counts an exposure when it renders a Condition Group. When Internal Page 
     - Beacon counts are marked unverified. They never promote a winner without an administrator's confirmation.
 - **Drupal's flood service isn't used,** because it stores IP addresses.
 - **Without Redis, the script accepts and drops beacons.** It answers 202 when the extension is missing or Redis can't be reached, so check that counts arrive after you set it up.
+- **It covers only what the browser chose.** A page from a CDN or the Cloudflare Worker, with a variant that was chosen before the page was stored, sends no beacon, and that view isn't counted.
 - **Tokens for each request,** made at the edge, or a challenge such as Turnstile are planned.
 
 See [Analytics beacon](../edge-caching/beacon-architecture.md) to set it up. [`BeaconEndpointSecurityTest`](https://git.drupalcode.org/project/condition_analytics/-/blob/1.0.x/tests/src/Functional/BeaconEndpointSecurityTest.php) covers the criteria above.

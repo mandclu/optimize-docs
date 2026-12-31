@@ -48,7 +48,7 @@ Some variants are shown after the response has started, when a cookie can no lon
 - groups that BigPipe streams;
 - groups that the Cloudflare Worker decides at the edge.
 
-For these, Drupal puts a small signed marker next to each variant. A script collects the markers on the page and reports them, in the way you choose here.
+For these, Drupal puts a small signed marker next to each variant. A script collects the markers on the page and reports them, in the way you choose here. For developers: the marker is an empty `<template>` element with the attributes `data-condition-group` and `data-condition-variant`. A group that the browser decides has `data-pc-group` on the element around it and `data-pc-variant` on the element around each variant instead. Versions of an A/B test also have `data-ca-experiment` and `data-ca-arm`.
 
 ## The four modes
 
@@ -61,11 +61,11 @@ For these, Drupal puts a small signed marker next to each variant. A script coll
 
 The status report calls them mode 1 to 4, in this order.
 
-`edge` needs the shared secret of [Portable Conditions](../edge-caching/portable-conditions.md) in both Drupal and the Worker.
+`edge` needs the shared secret of [Portable Conditions](../edge-caching/portable-conditions.md) in both Drupal and the Worker. The status report warns if Drupal has none.
 
 ### What "unverified" means
 
-A visitor can edit the `ca_seen` cookie. Drupal recalculates which version of an A/B test the visitor should have seen, and drops a claim that doesn't match. It can't check claims about personalized variants.
+A visitor can edit the `ca_seen` cookie. Drupal recalculates which version of an A/B test the visitor should have seen, and drops a claim that doesn't match. It can't check claims about personalized variants. The `ca_ab` cookie, which the calculation uses, isn't signed either, so a determined visitor can choose their version.
 
 Conversions counted this way are marked as unverified in the results. A winner that depends on them is never drafted automatically: an administrator must confirm it with a reason.
 
@@ -79,7 +79,7 @@ The submodule `visitor_attributes_eca` is what notices a conversion. Without it 
 
 Nothing is recorded before the visitor has given consent, in any mode. If the consent manager hasn't loaded yet, the script waits.
 
-When a visitor withdraws consent, recording stops at once, and the cookies that hold what they saw are deleted: the Visitor Attributes cookie, `ca_ab`, `ca_seen`, `ca_seen_edge`, `ca_mvt`, and those of the installed adapters.
+When a visitor withdraws consent, recording stops at once, also on a page they return to with the Back button, and the cookies that hold what they saw are deleted: the Visitor Attributes cookie, `ca_ab`, `ca_seen`, `ca_seen_edge`, `ca_mvt`, and those of the installed adapters.
 
 ## Streaming and experiments
 

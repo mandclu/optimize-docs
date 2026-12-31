@@ -41,7 +41,7 @@ If the site has a role with the machine name `administrator`, installing the mod
 8. Publish, then check the page in a private window.
 
 !!! tip "Fill the Default slot"
-    First-time visitors, visitors who haven't given consent, and visitors nothing is known about all see **Default**. Leave it empty only if the section should disappear for them.
+    Visitors nothing is known about see **Default**. That is common for first-time visitors and for visitors who haven't given consent. Leave it empty only if the section should disappear for them.
 
 ## How the rules work
 

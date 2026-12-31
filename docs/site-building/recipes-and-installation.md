@@ -22,7 +22,7 @@ Every recipe includes `optimize`, so you don't have to apply that first.
 | [`optimize`](#optimize) | Conditional containers, visitor attributes, consent, analytics and reports | Nothing |
 | [`optimize_geo`](#optimize_geo) | The visitor's country, from a database on your server | The path of the database |
 | [`optimize_mautic`](#optimize_mautic) | Mautic segments as audiences, and Mautic tracking that respects consent | The address of Mautic |
-| [`optimize_edge`](#optimize_edge) | Rules that a browser or a Cloudflare Worker can evaluate, and counting on cached pages | Nothing |
+| [`optimize_edge`](#optimize_edge) | Rules that a browser or a Cloudflare Worker can evaluate, and counting of what the browser chose | Nothing |
 | [`optimize_mvt`](#optimize_mvt) | Multivariate tests | Nothing |
 | [`optimize_ai`](#optimize_ai) | AI tools, the agent in the Canvas editor, and MCP | Nothing |
 | [`optimize_ga4`](#analytics-tools) | Google Analytics 4 | The Measurement ID |

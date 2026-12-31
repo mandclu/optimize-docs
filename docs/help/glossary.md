@@ -13,11 +13,11 @@ The words that this site and the Optimize modules use.
 
 | Term | Meaning |
 | :--- | :--- |
-| **Audience** | A group of visitors. In most of the documentation it means any group you can describe with a Context. In Visitor Attributes it is also a type of configuration that combines several attributes |
+| **Audience** | A group of visitors. In most of the documentation it means any group you can describe with a Context. In Visitor Attributes it is also a type of configuration: a yes or no attribute for one segment or tag in a tool such as Mautic |
 | **Condition Group** | A Canvas component with several variants and a Default. It shows the first variant that matches |
 | **Conditional container** | A Canvas component with visibility rules. Inside a Condition Group it is a variant. On its own it shows or hides its content |
 | **Context** | A named, reusable set of conditions, such as "Returning visitor", from Drupal's Context module |
-| **Default** | What a Condition Group shows when no variant matches: to new visitors, visitors without consent, and visitors nothing is known about |
+| **Default** | What a Condition Group shows when no variant matches. New visitors and visitors without consent see it often, because little is known about them |
 | **Rule** | One statement in a Conditional container: a Context, experiment version, segment or feature flag that is, or is not, active |
 | **Variant** | One of the versions in a Condition Group. In an experiment, also called a **version** or an **arm** |
 | **Visibility provider** | What supplies the choices in a rule: Contexts, A/B tests, Mautic segments, or feature flags from GrowthBook or PostHog |
@@ -54,7 +54,7 @@ The words that this site and the Optimize modules use.
 
 | Term | Meaning |
 | :--- | :--- |
-| **Beacon** | A small request from the browser that reports what was shown on a cached page |
+| **Beacon** | A small request in which the browser reports the variant that it chose. It isn't sent for variants that Drupal or a Cloudflare Worker chose |
 | **Browser, edge and server evaluation** | The three places where rules can be evaluated: a script in the browser, a Cloudflare Worker, or Drupal |
 | **Edge** | Servers of a CDN, close to the visitor |
 | **Internal Page Cache** | Drupal's cache of complete pages, the same for all anonymous visitors |

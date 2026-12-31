@@ -60,7 +60,7 @@ Each visitor attribute has a condition of its own, with these operators:
 - **Is not set.** Negate it for "is set".
 - **Matches a pattern**, such as `spring_*`. Server evaluation only.
 
-Two more values are always there. **Other** means that something was recorded, but it isn't on the allowed list. **Unknown** means that the visitor hasn't given consent.
+Two more values are always there. **Other** means that something was recorded, but it isn't on the allowed list. **Unknown** means that the visitor hasn't given consent, and that this page's own request doesn't give the value either.
 
 !!! important "Allow the value first"
     Visitor Attributes stores only values you allow. A campaign called `spring` must be on the list for `utm_campaign` at **Configuration > System > Visitor attributes** (`/admin/config/system/visitor-attributes`), or it is stored as `other` and your condition never matches. The status report lists conditions that can never match.

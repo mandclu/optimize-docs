@@ -28,7 +28,7 @@ This also means that a Drupal page shown in an `iframe` on another page never re
 Check these in order:
 
 1. **Is the page published?** Rules and variants are part of the Canvas draft until then.
-2. **Did the visitor consent?** Without it nothing is known about the visitor, so only rules that don't use visitor data can match, such as a query parameter or a role.
+2. **Did the visitor consent?** Without it, Drupal uses only what comes with the request itself, and only for that page: the campaign in this page's address, the referrer and the device. A campaign from an earlier page, the country, audiences and **Returning visitor** are unknown.
 3. **Is there a consent mode?** At `/admin/config/system/visitor-attributes`, **Not configured** means that nothing is ever recorded.
 4. **Can visitors open the consent dialog?** With Klaro, anonymous users need the permission **Use Klaro! UI**. In Klaro's *Silent* mode nobody is asked, so nobody can agree.
 5. **Is the value on the allowlist?** A campaign name that isn't on it is recorded as `other`.
@@ -85,14 +85,14 @@ Visitors without JavaScript see Default.
 
 1. **Run cron.** Counts wait in a queue until then.
 2. **Consent.** Views without it aren't counted, unless **Unconsented visitor telemetry policy** at `/admin/config/services/condition-analytics` says so.
-3. **Views from a cache aren't seen by Drupal.** For pages cached at a CDN or evaluated in the browser, turn on **Enable optional sendBeacon fallback for cached hits**.
+3. **Views from a cache aren't seen by Drupal.** For groups that are evaluated in the browser, turn on **Enable optional sendBeacon fallback for cached hits**. Nothing counts the other views from a cache: not those from Drupal's own Dynamic Page Cache, a CDN or the Cloudflare Worker. A/B test results count visitors, not views.
 4. **Known bots aren't in experiments.**
 5. **Conversions are only recorded for variants the visitor saw** before converting, with consent. See [Choosing how conversions are attributed](../experimentation/choosing-attribution.md).
 6. **The UTM Campaign column is always empty.** That is a known problem.
 
 ### Drupal is in a subdirectory
 
-**What you see:** on a site such as `https://example.com/drupal/`, the browser's network panel shows a 404 for `/condition-analytics/beacon` or `/condition-analytics/seen`. Views from cached pages are missing, and so are conversions after variants that a script chose or that came late in the page.
+**What you see:** on a site such as `https://example.com/drupal/`, the browser's network panel shows a 404 for `/condition-analytics/beacon` or `/condition-analytics/seen`. Views of groups that the browser evaluates are missing, and so are conversions after variants that a script chose or that came late in the page.
 
 **Cause:** up to 1.0.0-beta4, Condition Analytics sent these requests to the root of the domain.
 

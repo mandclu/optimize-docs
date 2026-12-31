@@ -49,7 +49,7 @@ PostHog is only ever used with consent. There is no option to count visitors wit
 The server's exposure events all belong to one made-up person, `condition-analytics-aggregate`. Leave it out of reports about people.
 
 !!! warning "Conversions aren't linked to the visitor yet"
-    Conversions are sent when cron runs, and the visitor's cookie isn't available then. They all arrive under the ID `drupal-anonymous`. To compare the versions of an experiment in PostHog, use `experiment_viewed` with a conversion that PostHog's tracker records itself.
+    Conversions are sent when cron runs, and the visitor's cookie isn't available then. With a consent manager they all arrive under the ID `drupal-anonymous`. If the site needs no consent, each arrives under a new random ID. To compare the versions of an experiment in PostHog, use `experiment_viewed` with a conversion that PostHog's tracker records itself.
 
 ## Show a variant by a feature flag
 

@@ -40,8 +40,8 @@ Use a page with a variant for a campaign, such as `/demo-landing`. Add `?utm_cam
 | :--- | :--- |
 | Profile A: open the address and agree | The campaign's variant, at the latest on the next page view |
 | Profile A: open the page without the parameter | The same variant |
-| Profile B: open the address and refuse | Default. No `visitor_attributes` cookie |
-| Profile B: open the page after A did | Still Default, never A's variant |
+| Profile B: open the address and refuse | The campaign's variant, on this page only, because the address says so. No `visitor_attributes` cookie |
+| Profile B: open the page without the parameter, after A did | Default, never A's variant |
 | Profile A: withdraw consent, and open another page | Default. The `visitor_attributes` cookie is gone |
 | Look at the page source in both profiles | Only the variant that is shown, if Drupal evaluates the rules |
 
@@ -73,7 +73,7 @@ With an analytics adapter, look in the tool itself for `experiment_viewed` from 
 
 | Do this | Expect |
 | :--- | :--- |
-| Profile B: open a page | No request for Mautic's tracking script |
+| Profile B: open a page | No request for the tracker, `mtc.js`. Unless you [turned it off](../site-building/visitor-attributes-and-mautic.md#mautics-tracking-script-and-consent), `mautic-essential.js` is requested, with tracking off |
 | Profile A: do something that puts the contact in a segment, and wait for Mautic to update it | The variant for that segment, on a later page view |
 | Stop Mautic, or enter a wrong address for it, and open the page as a new visitor | Default, without an error or a long wait |
 | Read the log afterwards | A message about the failure, without the visitor's data |

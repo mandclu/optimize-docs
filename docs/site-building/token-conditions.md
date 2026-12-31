@@ -10,7 +10,7 @@ tags:
 
 **Status:** Experimental. The [Token Conditions](https://www.drupal.org/project/token_conditions) module has only a development version for Drupal 11.
 
-Token Conditions (`token_conditions`) adds one condition, **Token Matcher**. It compares any [token](https://www.drupal.org/docs/8/core/modules/token) with a value: a field of the page, a property of the user, the site name. Use it when no other condition reads what you need. No Optimize recipe installs it.
+Token Conditions (`token_conditions`) adds one condition, **Token Matcher**. It compares any [token](https://www.drupal.org/node/390482) with a value: a field of the page, a property of the user, the site name. Use it when no other condition reads what you need. No Optimize recipe installs it.
 
 For facts about the visitor, use the **Visitor: …** conditions instead. They are simpler, and they can be cached better and evaluated at the edge.
 

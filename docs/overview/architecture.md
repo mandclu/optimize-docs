@@ -113,7 +113,7 @@ Drupal builds each variant to find out whether it matches, and sends only the ch
 
 When a Condition Group resolves, it dispatches an event ([`ConditionGroupResolvedEvent`](https://git.drupalcode.org/project/canvas_conditional_container/-/blob/1.0.x/src/Event/ConditionGroupResolvedEvent.php)). `condition_analytics` collects these in memory, adds them to a queue after the response is sent, and cron adds them to hourly and daily totals. No row is written for each page view.
 
-To credit a conversion, the site has to remember which variants the visitor saw. The `visitor_attributes` cookie holds the latest 10, and keeps those of running experiments longest. When the visitor registers, submits a Webform or places a Commerce order, `visitor_attributes_eca` reports a conversion with that list, and `condition_analytics` counts it for each variant. A setting decides how variants shown from a cache are recorded: see [Choosing how conversions are attributed](../experimentation/choosing-attribution.md) and [ADR-007](../decisions/adr-007-seen-variant-storage.md).
+To credit a conversion, the site has to remember which variants the visitor saw. The `visitor_attributes` cookie holds the latest 10, and keeps those of running experiments longest. When the visitor registers, submits a Webform or places a Commerce order, `visitor_attributes_eca` reports a conversion with that list, and `condition_analytics` counts it for each variant. A setting decides how variants that the browser or the Worker chose, or that arrived late in the page, are recorded: see [Choosing how conversions are attributed](../experimentation/choosing-attribution.md) and [ADR-007](../decisions/adr-007-seen-variant-storage.md).
 
 `condition_analytics` counts nothing for visitors who haven't consented, unless you set `unconsented_policy` to `cookieless`. That setting covers counting only. It never allows visitor data to be stored.
 
@@ -145,7 +145,7 @@ Each Condition Group variant is evaluated in one of three places. Drupal is the 
 | Page cached for everyone | No | Yes | Yes, one copy for each outcome |
 | Unchosen variants in the page source | No | Yes | No |
 | When a fact is missing | Not applicable | Default | Drupal evaluates |
-| Country and continent | Yes | No | Yes, from Cloudflare |
+| Country and continent | Yes | No | Only if the site needs no consent. Cloudflare supplies them. |
 
 `portable_conditions` translates Context rules into [JsonLogic](https://jsonlogic.com) with a version number. Conditions that don't depend on the visitor, such as the route or the content type, are worked out in advance. The result is one of three classes: `portable`, `server-only` or `constant`. The Canvas sidebar shows it as an **Edge-ready** or **Server-only** badge.
 
@@ -163,7 +163,9 @@ See [Portable Conditions and Cloudflare Workers](../edge-caching/portable-condit
 
 ### The analytics beacon
 
-When a page comes from a cache, Drupal doesn't run and can't count the exposure. An optional beacon lets the browser report it. It is off by default, and the `optimize_edge` recipe turns it on.
+In browser mode, the browser chooses the variant, so Drupal can't count the exposure. An optional beacon lets the browser report it. It is off by default, and the `optimize_edge` recipe turns it on.
+
+The beacon covers only what the browser chose. When a CDN or the Worker answers with a stored page whose variant was chosen before, that view isn't counted.
 
 There are two endpoints: a Drupal route, and a small PHP script that uses Redis and doesn't start Drupal. Both check a signature made when the page was rendered, a list of known containers and variants, the visitor's consent and size limits.
 
@@ -188,7 +190,7 @@ Two kinds of automation are different on purpose:
 
 ### Mautic
 
-Mautic segments and tags become audiences in Visitor Attributes, such as `vip`. Conditions, tokens and ECA models use the audience and don't know it comes from Mautic.
+Mautic segments and tags become audiences in Visitor Attributes, such as `vip`. Conditions, tokens and ECA models use the audience and don't know it comes from Mautic. See [ADR-011](../decisions/adr-011-audiences.md).
 
 Rendering reads only what is already stored in Drupal. If nothing is stored yet, the visitor sees the Default and a job fetches the audience after the response or on cron. If Mautic fails, a circuit breaker stops the jobs for a while. See [ADR-008](../decisions/adr-008-mautic-async-lookup.md) and [ADR-009](../decisions/adr-009-mautic-audiences-dependency.md).
 
@@ -279,9 +281,11 @@ visitor_attributes_example, visitor_attributes_eca_example
 ## Known limitations
 
 - **Pages with visitor rules aren't cached as a whole** unless the rules run in the browser or at the edge. A Drupal Canvas feature that would let only the personalized part vary isn't in a release yet, so today the whole page varies.
-- **Browser and edge evaluation work only inside a Condition Group.** A Conditional Container on its own is evaluated by Drupal, whatever its setting.
+- **Browser evaluation works only inside a Condition Group.** A Conditional Container on its own that is set to the browser is evaluated by Drupal. Edge evaluation works for both.
+- **Views that the Worker serves from its cache aren't counted.**
 - **Cloudflare is the only edge runtime.** Varnish can't evaluate the rules.
 - **In browser mode, all variants are in the page source,** and rules that use the country never match.
+- **With a consent manager, the Worker leaves country rules to Drupal.** It can't tell whether this visitor agreed.
 - **Beacons can be replayed.** Limit requests at your CDN, and treat those counts as unverified.
 - **Checking an experiment early isn't corrected for.** Wait for the planned sample and duration.
 - **Consent is all or nothing in the Klaro integration.** One Klaro service covers every attribute.

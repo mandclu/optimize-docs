@@ -33,7 +33,7 @@ There was also a problem with the data. Drupal sent exposures from cron without 
 ## Consequences
 
 - **A new vendor needs no change to `condition_analytics`.** See [External adapters](../experimentation/external-adapters.md).
-- **An outside tool being down doesn't affect visitors.** Totals are sent from cron, and repeated failures are logged at most once every five minutes. The one exception is a feature flag provider: PostHog is asked while the page renders if a flag isn't cached, with a time limit.
+- **An outside tool being down doesn't affect visitors.** Totals are sent from cron, and repeated failures are logged at most once every five minutes. Feature flags are the exception, always with a time limit. PostHog is asked while the page renders if a visitor's flag isn't cached. GrowthBook is asked for its feature definitions, once for all visitors, when the cached copy has expired.
 - **The numbers differ between Drupal and the outside tool.** Ad blockers stop trackers, and a tracker sends nothing without consent. Drupal's own reports don't depend on trackers.
 - **Totals have limits.** In Matomo, for example, a total counts as one impression.
 - **Sites that used the first version keep their settings.** An update moves them to the adapter modules.

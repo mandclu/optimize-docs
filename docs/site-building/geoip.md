@@ -32,8 +32,8 @@ The module needs a file in MaxMind's format (`.mmdb`) with countries: a GeoLite2
 
 **GeoLite2** is free, with an account:
 
-1. [Create a MaxMind account](https://www.maxmind.com/en/geolite2/signup) and generate a license key.
-2. Read the [GeoLite2 license](https://www.maxmind.com/en/geolite2/eula). It covers attribution, and MaxMind requires you to [delete a database within 30 days of a newer release](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/), so automatic updates aren't optional.
+1. [Create a MaxMind account](https://www.maxmind.com/en/create-account) and generate a license key.
+2. Read the [GeoLite2 license](https://www.maxmind.com/en/geolite/eula). It covers attribution, and MaxMind requires you to [delete a database within 30 days of a newer release](https://dev.maxmind.com/geoip/geolite2-free-geolocation-data/), so automatic updates aren't optional.
 3. Install MaxMind's [`geoipupdate`](https://github.com/maxmind/geoipupdate) on the server.
 4. Give it a configuration file that only its own user can read, such as `/etc/GeoIP.conf`:
 
