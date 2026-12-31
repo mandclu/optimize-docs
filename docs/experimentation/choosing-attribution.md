@@ -25,7 +25,18 @@ There is no form field for this. Set it with Drush:
 drush config:set condition_analytics.settings seen_variant_mode drupal
 ```
 
-The **Optimize** recipe sets `drupal`. Without a recipe, a new installation of Condition Analytics uses `server`. **Reports > Status report** shows the current choice under "Condition Analytics: seen-variant recording".
+What you get without choosing:
+
+- **The Optimize recipe** sets `drupal`. If Condition Analytics was installed already, it keeps the value you have.
+- **The Optimize Edge recipe** doesn't change it. Once the Worker runs and edge mode is on, set `edge` yourself:
+
+    ```bash
+    drush config:set condition_analytics.settings seen_variant_mode edge
+    ```
+
+- **Without a recipe**, a new installation of Condition Analytics uses `server`.
+
+**Reports > Status report** shows the current choice under "Condition Analytics: seen-variant recording".
 
 ## Why there is a choice
 

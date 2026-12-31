@@ -48,7 +48,7 @@ The reports are at **Reports** (`/admin/reports/condition-analytics`):
 | **Personalization Overview Scorecard** | `/admin/reports/condition-analytics` | A chart per day: views, views of the Default, conversions |
 | **Container & Variant Leaderboard** | `…/leaderboard` | Every variant: views, matched rule, conversion rate, uplift, status |
 | **Conversion Attribution** | `…/attribution` | Conversions per variant and conversion type |
-| **Campaign & Segment Attribution** | `…/segments` | Conversions per variant and audience. The campaign column is currently always empty |
+| **Campaign & Segment Attribution** | `…/segments` | Conversions per variant, campaign and audience |
 
 **A high share of Default views** means that the rules are narrower than you thought, or that they never match.
 
