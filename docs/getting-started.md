@@ -96,7 +96,7 @@ What visitors see is added to the reports when cron runs:
 drush cron
 ```
 
-As an administrator, go to **Reports > Condition Analytics** (`/admin/reports/condition-analytics`). It shows how often each version was shown. Views by visitors who didn't agree aren't counted, unless you [choose to count them without a cookie](privacy/consent-and-gdpr.md).
+As an administrator, go to **Reports > Condition Analytics** (`/admin/reports/condition-analytics`). It shows how often each version was shown. Views by visitors who didn't agree aren't counted, unless you [choose to count them without a cookie](privacy/consent-and-gdpr.md#counting-without-consent).
 
 ## If something isn't as described
 
