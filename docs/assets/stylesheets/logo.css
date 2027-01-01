@@ -1,0 +1,19 @@
+/* The logo has a black body, which needs to be white on a dark background. */
+[data-md-color-scheme="slate"] .md-logo img {
+  content: url("../images/logo-dark.svg");
+}
+
+/* The logo in the footer, before the copyright line. */
+.md-copyright__highlight::before {
+  content: "";
+  display: inline-block;
+  width: 1.47rem;
+  height: 1.2rem;
+  margin-inline-end: 0.4rem;
+  vertical-align: middle;
+  background: url("../images/logo.svg") center / contain no-repeat;
+}
+
+[data-md-color-scheme="slate"] .md-copyright__highlight::before {
+  background-image: url("../images/logo-dark.svg");
+}

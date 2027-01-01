@@ -5,6 +5,7 @@ site_url = "https://mandclu.github.io/optimize-docs/"
 repo_url = "https://github.com/mandclu/optimize-docs"
 repo_name = "mandclu/optimize-docs"
 edit_uri = "edit/main/docs/"
+extra_css = ["assets/stylesheets/logo.css"]
 copyright = "Drupal Optimize contributors &mdash; GPL-2.0-or-later"
 
 nav = [
@@ -92,6 +93,8 @@ nav = [
 
 [project.theme]
 language = "en"
+logo = "assets/images/logo.svg"
+favicon = "assets/images/favicon.svg"
 features = [
   "announce.dismiss",
   "content.code.annotate",
