@@ -55,7 +55,7 @@ The reports are at **Reports** (`/admin/reports/condition-analytics`):
 The campaign is the visitor's **first** one. A campaign that isn't in your allowed list shows as `other`. The audience column is for sites that use [audiences](../site-building/visitor-attributes-and-mautic.md).
 
 !!! note "Older rows have no campaign"
-    Condition Analytics 1.0.0-beta5 and earlier recorded no campaign, and counted a Commerce order when its cart was created. The next release fixes both for new conversions. What is already recorded doesn't change.
+    Condition Analytics 1.0.0-beta5 and earlier recorded no campaign, and counted a Commerce order when its cart was created. Version 1.0.0-beta6 fixes both for new conversions. What is already recorded doesn't change.
 
 **Export.** The reports have **Export CSV** and **Export JSON** buttons, for the last 30 days per day. Add `?days=90`, `?granularity=hour` or `?container_id=…` to the address for something else, up to 365 days.
 
