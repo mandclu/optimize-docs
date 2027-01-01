@@ -7,11 +7,11 @@ tags:
 
 # Compatibility
 
-*Checked on December 31, 2026.*
+*Checked on January 1, 2027.*
 
 This page separates two things. **Declared** is what a project's release says it supports, and what Composer enforces. **Tested** is what the Optimize modules were actually run with. A version that is declared but not tested may well work.
 
-In short: use **Drupal 11.4 or later**, **PHP 8.3 or later** and **Canvas 1.12 or later**. **Drupal 12 isn't possible yet** for a complete setup.
+In short: use **Drupal 11.4 or later**, **PHP 8.3 or later** and **Canvas 1.12 or later**. Drupal 11 is recommended. **Drupal 12 can be installed, but is untested**, and consent through Klaro needs a release candidate there. The AI tools, the Mautic recipe and the demo recipes don't support it yet. See [Drupal 12](#drupal-12).
 
 ## Platform
 
@@ -95,12 +95,14 @@ The automated tests use stand-ins for these services. They check what the module
 
 ## Drupal 12
 
-The Optimize modules declare Drupal 12, and their code avoids what Drupal 12 removes. But several projects they need don't declare it, so Composer refuses the combination. **No Optimize module has been run on Drupal 12.**
+The Optimize modules declare Drupal 12, and their code avoids what Drupal 12 removes. Composer accepts the main setup on Drupal 12.0.1, but that only shows that the versions fit together. **No Optimize module has been run on Drupal 12,** so try it on a test site first.
 
 | What you want | On Drupal 12 | Waiting for |
 | :--- | :--- | :--- |
 | Conditional containers, Visitor Attributes and Condition Analytics, without Klaro | Installable, not tested | Nothing |
-| Consent through Klaro, and every `optimize*` recipe | Not with stable releases | A stable Klaro 3.2. Its release candidates declare Drupal 12. |
+| Consent through Klaro, the `optimize` recipe, and the recipes for location, analytics, experiments and edge caching | Installable with a Klaro 3.2 release candidate, not tested. Composer chooses it if the project [allows beta releases](../getting-started.md#1-allow-beta-releases). | A stable Klaro 3.2 |
+| Visitor Attributes Mautic, without Klaro or its AI tools | Installable, not tested | Nothing |
+| The `optimize_mautic` recipe, which installs AI tools | Not possible | Tool API |
 | The AI tools (`*_tools` submodules) and `optimize_ai` | Not possible | Tool API, Canvas Tools, AI Context, and a stable AI Agents 1.4 |
 | The demo recipes | Not possible | Klaro, Webform and the Haven theme |
 

@@ -21,7 +21,7 @@ At the end, visitors who follow a newsletter link see a different message from e
 
 You need:
 
-- **Drupal 11.4 or later**, with **PHP 8.3 or later**. Drupal 12 isn't possible yet: see [Compatibility](overview/compatibility.md).
+- **Drupal 11.4 or later**, with **PHP 8.3 or later**. Drupal 11 is recommended. Drupal 12 can be installed but is untested: see [Compatibility](overview/compatibility.md#drupal-12).
 - **[Composer](https://getcomposer.org) and [Drush](https://www.drush.org)** in the project.
 - **An account that can administer the site.**
 - **A site you can experiment on.** Try it on a local or test site first, and back up the database before you apply a recipe to a site you care about.
