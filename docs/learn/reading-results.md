@@ -24,8 +24,8 @@ You check a test every morning, and stop on the first day that the difference is
 
 Early numbers swing up and down. Each look is another chance to catch them at an extreme. This is called **peeking**.
 
-<figure markdown="span">
-  ![Bar chart of how often a test of two identical pages declares a winner. With one check on day 14 it does in 5.3% of the tests, and with a check on each of the 14 days in 22.6%.](images/peeking-false-positives.png)
+<figure markdown="span" style="width: 100%;">
+  <iframe src="charts/false-alarms.html?panel=1" title="Bar chart: how often a test of two identical pages declares a winner" loading="lazy" style="width: 100%; height: 259px; border: 0;"></iframe>
   <figcaption>A simulation of 5,000 tests in which both pages were the same, at 5% significance. Every winner is a false alarm.</figcaption>
 </figure>
 
@@ -39,8 +39,8 @@ One exception: stop at once when something is broken or does harm. Drupal's guar
 
 Test five versions against the control, or look at five metrics, and each comparison has its own 5% chance of a false alarm. Together that adds up.
 
-<figure markdown="span">
-  ![Bar chart of the chance of at least one false alarm: 5.0% with 1 comparison, 14.3% with 3, 22.6% with 5, 40.1% with 10 and 64.2% with 20.](images/multiple-comparisons.png)
+<figure markdown="span" style="width: 100%;">
+  <iframe src="charts/false-alarms.html?panel=2" title="Bar chart: the chance of at least one false alarm, by number of comparisons" loading="lazy" style="width: 100%; height: 470px; border: 0;"></iframe>
   <figcaption>The chance of at least one false alarm if nothing really differs, for comparisons that don't influence each other. The small print shows the stricter limit of the Bonferroni method for each case.</figcaption>
 </figure>
 
@@ -87,17 +87,12 @@ Don't use the result, even if you like it. Then look for the cause. These steps 
 
 This sounds impossible:
 
-<figure markdown="span">
-  ![Bar chart of conversion rates. On desktop the variant wins with 10.0% against 8.0%, and on mobile with 3.0% against 2.0%. For all visitors together it loses, with 4.4% against 6.8%.](images/simpsons-paradox-conversion-rates.png)
+<figure markdown="span" style="width: 100%;">
+  <iframe src="charts/simpsons-paradox.html" title="Two bar charts: conversion rates by device, and the mix of visitors in each version" loading="lazy" style="width: 100%; height: 624px; border: 0;"></iframe>
   <figcaption>An invented example with 1,000 visitors in each version.</figcaption>
 </figure>
 
-The second picture explains it. The control got mostly desktop visitors, who convert well on any page. The variant got mostly phones.
-
-<figure markdown="span">
-  ![Bar chart of the visitors in each version. The control has 800 desktop and 200 mobile visitors. The variant has 200 desktop and 800 mobile visitors.](images/simpsons-paradox-traffic-mix.png)
-  <figcaption>The same example: the two versions had a very different mix of visitors.</figcaption>
-</figure>
+The second chart explains it. The control got mostly desktop visitors, who convert well on any page. The variant got mostly phones.
 
 This is [Simpson's paradox](https://www.bellstatistics.com/glossary/simpsons-paradox). Note that both versions have exactly 1,000 visitors, so the check of trap 3 sees nothing wrong here.
 

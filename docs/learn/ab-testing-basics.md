@@ -75,18 +75,13 @@ Drupal can watch three limits for you: too many visitors who see the Default, a 
 | **Significance level** | How often you accept a false alarm | 5% |
 | **Power** | How often you want to find a real improvement of that size | 80% |
 
-<figure markdown="span">
-  ![Bar chart of the total visitors needed. An A/B test needs 12,910 visitors to find a 30% improvement, 27,828 for 20%, 48,386 for 15%, 106,422 for 10% and 415,876 for 5%. A test with eight versions needs four times as many in each case.](images/sample-size-visitors.png)
-  <figcaption>Visitors needed in total, for a page where 3% convert now, with 5% significance (two-sided) and 80% power. The improvement is relative: +20% means from 3.0% to 3.6%.</figcaption>
-</figure>
-
-<figure markdown="span">
-  ![Bar chart of the run time in weeks at 10,000 visitors a week. An A/B test takes 2.8 weeks to find a 20% improvement and 10.6 weeks for 10%. With 4 versions it takes 5.6 and 21.3 weeks, with 8 versions 11.1 and 42.6, and with 12 versions 16.7 and 63.9.](images/test-duration-weeks.png)
-  <figcaption>The same calculation as time, at 10,000 visitors a week who take part. In practice, round up to whole weeks.</figcaption>
+<figure markdown="span" style="width: 100%;">
+  <iframe src="charts/sample-size-and-duration.html" title="Two bar charts: the visitors needed in total, and the run time in weeks" loading="lazy" style="width: 100%; height: 716px; border: 0;"></iframe>
+  <figcaption>For a page where 3% convert now, with 5% significance (two-sided) and 80% power. MDE is the improvement you want to find, relative to now: +20% means from 3.0% to 3.6%. An arm is a version. The switch sets how many visitors take part each week. Round the run time up to whole weeks.</figcaption>
 </figure>
 
 !!! note "With more than two versions, Drupal asks for more"
-    The pictures don't correct for comparing several versions with the control, which [makes a false alarm more likely](reading-results.md#trap-2-comparing-many-things). Drupal's own estimate does. For a 20% improvement it asks for about 74,000 visitors with 4 versions instead of 55,656, and about 177,000 with 8 instead of 111,312.
+    The charts don't correct for comparing several versions with the control, which [makes a false alarm more likely](reading-results.md#trap-2-comparing-many-things). Drupal's own estimate does. For a 20% improvement it asks for about 74,000 visitors with 4 versions instead of 55,656, and about 177,000 with 8 instead of 111,312.
 
 Two lessons for most sites:
 

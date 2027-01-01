@@ -1,0 +1,35 @@
+/* How a chart looks inside a documentation page. The page has its own heading,
+   caption and sources, so those of the chart are only shown when it's opened
+   by itself. */
+.embedded h1,
+.embedded .header,
+.embedded .viz-caption,
+.embedded .caption,
+.embedded .viz-sources,
+.embedded .sources,
+.embedded .footer {
+  display: none;
+}
+
+.embedded,
+.embedded body {
+  overflow: hidden;
+}
+
+.embedded .card,
+.embedded .card-container,
+.embedded .viz-container {
+  max-width: none;
+  padding: 4px 2px;
+}
+
+/* ?panel=1 or ?panel=2 shows one of the two panels. */
+.only-panel-1 [data-panel]:not([data-panel="1"]),
+.only-panel-2 [data-panel]:not([data-panel="2"]),
+[class*="only-panel-"] .panel-separator {
+  display: none;
+}
+
+[class*="only-panel-"] .panel {
+  margin-bottom: 0;
+}

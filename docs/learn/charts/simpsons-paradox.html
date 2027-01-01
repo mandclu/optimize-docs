@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simpson's Paradox: How a Variant Can Win on Both Desktop and Mobile Yet Lose Overall</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --text-primary: #1B1C1D;
+    --text-secondary: #575B5F;
+    --border: #C4C7C5;
+    --grid-line: #E6E8E7;
+    --divider: #E0E2E0;
+    --overall-tint: rgba(217, 48, 37, 0.045);
+    --overall-border: rgba(217, 48, 37, 0.22);
+
+    --control-bar: #AAAAAA;
+    --variant-win: #1A73E8;
+    --variant-loss: #D93025;
+
+    --pill-win-bg: #E8F0FE;
+    --pill-win-text: #1557B0;
+    --pill-win-border: #AECBFA;
+
+    --pill-loss-bg: #FCE8E6;
+    --pill-loss-text: #B3261E;
+    --pill-loss-border: #F6AEA9;
+
+    --desktop-bar: #12B5CB;
+    --desktop-bar-text: #062F36;
+    --mobile-bar: #CCCCCC;
+    --mobile-bar-text: #1B1C1D;
+
+    --tooltip-bg: #1B1C1D;
+    --tooltip-text: #FFFFFF;
+    --tooltip-muted: #C4C7C5;
+    --tooltip-border: #3C4043;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141414;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A2A9B0;
+      --border: #4A5050;
+      --grid-line: #282B2B;
+      --divider: #303434;
+      --overall-tint: rgba(217, 48, 37, 0.10);
+      --overall-border: rgba(242, 139, 130, 0.32);
+
+      --control-bar: #80868B;
+      --variant-win: #1A73E8;
+      --variant-loss: #D93025;
+
+      --pill-win-bg: rgba(26, 115, 232, 0.18);
+      --pill-win-text: #8AB4F8;
+      --pill-win-border: rgba(138, 180, 248, 0.35);
+
+      --pill-loss-bg: rgba(217, 48, 37, 0.22);
+      --pill-loss-text: #F28B82;
+      --pill-loss-border: rgba(242, 139, 130, 0.42);
+
+      --desktop-bar: #12B5CB;
+      --desktop-bar-text: #05262B;
+      --mobile-bar: #5A5F64;
+      --mobile-bar-text: #FFFFFF;
+
+      --tooltip-bg: #242628;
+      --tooltip-text: #FFFFFF;
+      --tooltip-muted: #A2A9B0;
+      --tooltip-border: #4A5050;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141414;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A2A9B0;
+    --border: #4A5050;
+    --grid-line: #282B2B;
+    --divider: #303434;
+    --overall-tint: rgba(217, 48, 37, 0.10);
+    --overall-border: rgba(242, 139, 130, 0.32);
+
+    --control-bar: #80868B;
+    --variant-win: #1A73E8;
+    --variant-loss: #D93025;
+
+    --pill-win-bg: rgba(26, 115, 232, 0.18);
+    --pill-win-text: #8AB4F8;
+    --pill-win-border: rgba(138, 180, 248, 0.35);
+
+    --pill-loss-bg: rgba(217, 48, 37, 0.22);
+    --pill-loss-text: #F28B82;
+    --pill-loss-border: rgba(242, 139, 130, 0.42);
+
+    --desktop-bar: #12B5CB;
+    --desktop-bar-text: #05262B;
+    --mobile-bar: #5A5F64;
+    --mobile-bar-text: #FFFFFF;
+
+    --tooltip-bg: #242628;
+    --tooltip-text: #FFFFFF;
+    --tooltip-muted: #A2A9B0;
+    --tooltip-border: #4A5050;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.45;
+  }
+
+  .card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 18px 20px 16px;
+    background-color: var(--bg);
+    position: relative;
+  }
+
+  .viz-title {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.28;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+  }
+
+  .panel {
+    width: 100%;
+  }
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 14px;
+    margin-bottom: 8px;
+  }
+
+  .panel-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .panel-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .panel-heading {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .swatch-control { background-color: var(--control-bar); }
+  .swatch-win { background-color: var(--variant-win); }
+  .swatch-loss { background-color: var(--variant-loss); }
+  .swatch-desktop { background-color: var(--desktop-bar); }
+  .swatch-mobile { background-color: var(--mobile-bar); }
+
+  .chart-wrap {
+    width: 100%;
+    position: relative;
+  }
+
+  .chart-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .panel-separator {
+    margin: 14px 0 14px;
+    border: 0;
+    border-top: 1px solid var(--divider);
+  }
+
+  .bar-hit {
+    cursor: pointer;
+  }
+
+  .bar-hit:hover .bar-rect,
+  .bar-hit:focus .bar-rect {
+    filter: brightness(0.92);
+  }
+
+  .caption {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .caption b, .caption strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .sources {
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--text-secondary);
+  }
+
+  .tooltip {
+    position: fixed;
+    z-index: 1000;
+    pointer-events: none;
+    background-color: var(--tooltip-bg);
+    color: var(--tooltip-text);
+    border: 1px solid var(--tooltip-border);
+    border-radius: 6px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.4;
+    max-width: 260px;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .tooltip.visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .tooltip-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 12.5px;
+  }
+
+  .tooltip-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    color: var(--tooltip-muted);
+  }
+
+  .tooltip-row strong {
+    color: var(--tooltip-text);
+    font-weight: 600;
+  }
+
+  .tooltip-delta {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+
+  @media (max-width: 520px) {
+    .card {
+      padding: 14px 12px 14px;
+    }
+    .viz-title {
+      font-size: 17px;
+    }
+    .legend {
+      font-size: 11.5px;
+      gap: 6px 10px;
+    }
+  }
+</style>
+<link rel="stylesheet" href="chart-frame.css">
+<script src="chart-frame.js"></script>
+</head>
+<body>
+<div class="card" id="viz-card">
+  <h1 class="viz-title">Simpson's Paradox: How a Variant Can Win on Both Desktop and Mobile Yet Lose Overall</h1>
+
+  <!-- Panel 1: Conversion Rate Comparison -->
+  <section class="panel" data-panel="1" aria-label="Conversion Rate Comparison">
+    <div class="panel-header">
+      <div class="panel-title-group">
+        <span class="panel-kicker">Panel 1 · The Symptom</span>
+        <span class="panel-heading">Conversion Rate by Device Segment vs. Overall Combined</span>
+      </div>
+      <div class="legend" aria-label="Conversion rate legend">
+        <span class="legend-item"><span class="swatch swatch-control"></span>Control</span>
+        <span class="legend-item"><span class="swatch swatch-win"></span>Variant (Segment Win)</span>
+        <span class="legend-item"><span class="swatch swatch-loss"></span>Variant (Apparent Loss)</span>
+      </div>
+    </div>
+    <div class="chart-wrap" id="panel1-wrap"><svg viewBox="0 0 552 320" width="552" height="320" role="img" aria-label="Grouped bar chart comparing Control and Variant conversion rates across Desktop Visitors (8.0% vs 10.0%), Mobile Visitors (2.0% vs 3.0%), and Overall Combined (6.8% vs 4.4%)."><rect x="378.6666666666667" y="18" width="155.33333333333334" height="262" rx="6" fill="rgba(217, 48, 37, 0.045)" stroke="rgba(217, 48, 37, 0.22)" stroke-width="1"></rect><text x="456.33333333333337" y="34" text-anchor="middle" fill="#B3261E" font-size="10" font-weight="700" letter-spacing="0.05em">COMBINED AGGREGATE</text><line x1="371.6666666666667" y1="22" x2="371.6666666666667" y2="280" stroke="#C4C7C5" stroke-width="1" stroke-dasharray="4,4"></line><line x1="46" y1="280" x2="536" y2="280" stroke="#C4C7C5" stroke-width="1.2"></line><text x="38" y="284" text-anchor="end" fill="#575B5F" font-size="11.5">0%</text><line x1="46" y1="240.66666666666669" x2="536" y2="240.66666666666669" stroke="#E6E8E7" stroke-width="1"></line><text x="38" y="244.66666666666669" text-anchor="end" fill="#575B5F" font-size="11.5">2%</text><line x1="46" y1="201.33333333333334" x2="536" y2="201.33333333333334" stroke="#E6E8E7" stroke-width="1"></line><text x="38" y="205.33333333333334" text-anchor="end" fill="#575B5F" font-size="11.5">4%</text><line x1="46" y1="162" x2="536" y2="162" stroke="#E6E8E7" stroke-width="1"></line><text x="38" y="166" text-anchor="end" fill="#575B5F" font-size="11.5">6%</text><line x1="46" y1="122.66666666666669" x2="536" y2="122.66666666666669" stroke="#E6E8E7" stroke-width="1"></line><text x="38" y="126.66666666666669" text-anchor="end" fill="#575B5F" font-size="11.5">8%</text><line x1="46" y1="83.33333333333331" x2="536" y2="83.33333333333331" stroke="#E6E8E7" stroke-width="1"></line><text x="38" y="87.33333333333331" text-anchor="end" fill="#575B5F" font-size="11.5">10%</text><line x1="46" y1="44" x2="536" y2="44" stroke="#E6E8E7" stroke-width="1"></line><text x="38" y="48" text-anchor="end" fill="#575B5F" font-size="11.5">12%</text><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="74.66666666666667" y="122.66666666666669" width="47" height="157.33333333333331" rx="3" fill="#AAAAAA"></rect><text x="98.16666666666667" y="105.66666666666669" text-anchor="middle" fill="#1B1C1D" font-size="12.5" font-weight="700">8.0%</text><text x="98.16666666666667" y="118.66666666666669" text-anchor="middle" fill="#575B5F" font-size="10.5">64/800</text></g><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="133.66666666666669" y="83.33333333333331" width="47" height="196.66666666666669" rx="3" fill="#1A73E8"></rect><text x="157.16666666666669" y="66.33333333333331" text-anchor="middle" fill="#1557B0" font-size="12.5" font-weight="700">10.0%</text><text x="157.16666666666669" y="79.33333333333331" text-anchor="middle" fill="#575B5F" font-size="10.5">20/200</text></g><rect x="53" y="27.333333333333314" width="149.33333333333334" height="22" rx="11" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1"></rect><text x="127.66666666666667" y="41.833333333333314" text-anchor="middle" fill="#1557B0" font-size="11" font-weight="700">+2.0 pp (Variant Wins)</text><text x="127.66666666666667" y="302" text-anchor="middle" fill="#1B1C1D" font-size="13" font-weight="600">Desktop Visitors</text><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="238" y="240.66666666666669" width="47" height="39.333333333333314" rx="3" fill="#AAAAAA"></rect><text x="261.5" y="223.66666666666669" text-anchor="middle" fill="#1B1C1D" font-size="12.5" font-weight="700">2.0%</text><text x="261.5" y="236.66666666666669" text-anchor="middle" fill="#575B5F" font-size="10.5">4/200</text></g><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="297" y="221" width="47" height="59" rx="3" fill="#1A73E8"></rect><text x="320.5" y="204" text-anchor="middle" fill="#1557B0" font-size="12.5" font-weight="700">3.0%</text><text x="320.5" y="217" text-anchor="middle" fill="#575B5F" font-size="10.5">24/800</text></g><rect x="216.33333333333331" y="165" width="149.33333333333334" height="22" rx="11" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1"></rect><text x="291" y="179.5" text-anchor="middle" fill="#1557B0" font-size="11" font-weight="700">+1.0 pp (Variant Wins)</text><text x="291" y="302" text-anchor="middle" fill="#1B1C1D" font-size="13" font-weight="600">Mobile Visitors</text><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="403.33333333333337" y="146.26666666666668" width="47" height="133.73333333333332" rx="3" fill="#AAAAAA"></rect><text x="426.83333333333337" y="129.26666666666668" text-anchor="middle" fill="#1B1C1D" font-size="12.5" font-weight="700">6.8%</text><text x="426.83333333333337" y="142.26666666666668" text-anchor="middle" fill="#575B5F" font-size="10.5">68/1000</text></g><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="462.33333333333337" y="193.46666666666664" width="47" height="86.53333333333336" rx="3" fill="#D93025"></rect><text x="485.83333333333337" y="176.46666666666664" text-anchor="middle" fill="#B3261E" font-size="12.5" font-weight="700">4.4%</text><text x="485.83333333333337" y="189.46666666666664" text-anchor="middle" fill="#575B5F" font-size="10.5">44/1000</text></g><rect x="381.6666666666667" y="90.26666666666668" width="149.33333333333334" height="22" rx="11" fill="#FCE8E6" stroke="#F6AEA9" stroke-width="1"></rect><text x="456.33333333333337" y="104.76666666666668" text-anchor="middle" fill="#B3261E" font-size="11" font-weight="700">-2.4 pp (Apparent Loss!)</text><text x="456.33333333333337" y="302" text-anchor="middle" fill="#1B1C1D" font-size="13" font-weight="700">Overall Combined</text></svg></div>
+  </section>
+
+  <hr class="panel-separator">
+
+  <!-- Panel 2: Traffic Mix Composition -->
+  <section class="panel" data-panel="2" aria-label="Traffic Mix Composition">
+    <div class="panel-header">
+      <div class="panel-title-group">
+        <span class="panel-kicker">Panel 2 · The Hidden Cause</span>
+        <span class="panel-heading">The Hidden Cause: Uneven Traffic Mix</span>
+      </div>
+      <div class="legend" aria-label="Traffic mix legend">
+        <span class="legend-item"><span class="swatch swatch-desktop"></span>Desktop (8–10% CVR)</span>
+        <span class="legend-item"><span class="swatch swatch-mobile"></span>Mobile (2–3% CVR)</span>
+      </div>
+    </div>
+    <div class="chart-wrap" id="panel2-wrap"><svg viewBox="0 0 552 148" width="552" height="148" role="img" aria-label="100% horizontal stacked bar chart showing traffic mix: Control received 80% Desktop (800) and 20% Mobile (200), whereas Variant received 20% Desktop (200) and 80% Mobile (800)."><line x1="138" y1="6" x2="138" y2="110" stroke="#C4C7C5" stroke-width="1"></line><text x="138" y="126" text-anchor="start" fill="#575B5F" font-size="11">0%</text><line x1="216.8" y1="6" x2="216.8" y2="110" stroke="#E6E8E7" stroke-width="1"></line><text x="216.8" y="126" text-anchor="middle" fill="#575B5F" font-size="11">20%</text><line x1="295.6" y1="6" x2="295.6" y2="110" stroke="#E6E8E7" stroke-width="1"></line><text x="295.6" y="126" text-anchor="middle" fill="#575B5F" font-size="11">40%</text><line x1="374.4" y1="6" x2="374.4" y2="110" stroke="#E6E8E7" stroke-width="1"></line><text x="374.4" y="126" text-anchor="middle" fill="#575B5F" font-size="11">60%</text><line x1="453.20000000000005" y1="6" x2="453.20000000000005" y2="110" stroke="#E6E8E7" stroke-width="1"></line><text x="453.20000000000005" y="126" text-anchor="middle" fill="#575B5F" font-size="11">80%</text><line x1="532" y1="6" x2="532" y2="110" stroke="#E6E8E7" stroke-width="1"></line><text x="532" y="126" text-anchor="end" fill="#575B5F" font-size="11">100%</text><text x="335" y="144" text-anchor="middle" fill="#575B5F" font-size="11" font-weight="500">Share of Visitors (%)</text><text x="126" y="27" text-anchor="end" fill="#1B1C1D" font-size="13" font-weight="700">Control</text><text x="126" y="42" text-anchor="end" fill="#575B5F" font-size="11">n = 1,000</text><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="138" y="10" width="315.20000000000005" height="38" rx="2" fill="#12B5CB"></rect><text x="295.6" y="33.5" text-anchor="middle" fill="#062F36" font-size="12" font-weight="700">80% Desktop (800)</text></g><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="454.70000000000005" y="10" width="77.30000000000001" height="38" rx="2" fill="#CCCCCC"></rect><text x="492.6" y="33.5" text-anchor="middle" fill="#1B1C1D" font-size="12" font-weight="700">20% (200)</text></g><text x="126" y="83" text-anchor="end" fill="#1B1C1D" font-size="13" font-weight="700">Variant</text><text x="126" y="98" text-anchor="end" fill="#575B5F" font-size="11">n = 1,000</text><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="138" y="66" width="78.80000000000001" height="38" rx="2" fill="#12B5CB"></rect><text x="177.4" y="89.5" text-anchor="middle" fill="#062F36" font-size="12" font-weight="700">20% (200)</text></g><g class="bar-hit" tabindex="0"><rect class="bar-rect" x="218.3" y="66" width="313.70000000000005" height="38" rx="2" fill="#CCCCCC"></rect><text x="374.40000000000003" y="89.5" text-anchor="middle" fill="#1B1C1D" font-size="12" font-weight="700">80% Mobile (800)</text></g></svg></div>
+  </section>
+
+  <p class="caption">
+    Top: Variant outperforms Control on <b>Desktop (+2.0 pp)</b> and on <b>Mobile (+1.0 pp)</b>, yet its combined overall conversion rate appears <b>2.4 percentage points lower</b> (4.4% vs. 6.8%). Bottom: The reversal is caused by traffic mix skew—Control received 80% high-converting Desktop visitors (800 of 1,000), while Variant received 80% lower-converting Mobile visitors (800 of 1,000). Always inspect SRM alerts and key device/visitor segments before calling a winner.
+  </p>
+  <p class="sources">
+    Data sources: Illustrative Drupal site A/B test scenario (weighted conversion rate calculation).
+  </p>
+</div>
+
+<div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Grounded dataset from research material
+  const conversionRates = [
+    {
+      segment: "Desktop Visitors",
+      shortLabel: "Desktop",
+      control: 8.0,
+      controlConv: 64,
+      controlN: 800,
+      variant: 10.0,
+      variantConv: 20,
+      variantN: 200,
+      diff: "+2.0 pp (Variant Wins)",
+      shortDiff: "+2.0 pp · Win",
+      isLoss: false
+    },
+    {
+      segment: "Mobile Visitors",
+      shortLabel: "Mobile",
+      control: 2.0,
+      controlConv: 4,
+      controlN: 200,
+      variant: 3.0,
+      variantConv: 24,
+      variantN: 800,
+      diff: "+1.0 pp (Variant Wins)",
+      shortDiff: "+1.0 pp · Win",
+      isLoss: false
+    },
+    {
+      segment: "Overall Combined",
+      shortLabel: "Overall",
+      control: 6.8,
+      controlConv: 68,
+      controlN: 1000,
+      variant: 4.4,
+      variantConv: 44,
+      variantN: 1000,
+      diff: "-2.4 pp (Apparent Loss!)",
+      shortDiff: "-2.4 pp · Loss!",
+      isLoss: true
+    }
+  ];
+
+  const trafficMix = [
+    {
+      arm: "Control",
+      armFull: "Control (n=1,000)",
+      desktopPct: 80,
+      mobilePct: 20,
+      desktopN: 800,
+      mobileN: 200,
+      desktopConv: 64,
+      desktopCvr: "8.0%",
+      mobileConv: 4,
+      mobileCvr: "2.0%"
+    },
+    {
+      arm: "Variant",
+      armFull: "Variant (n=1,000)",
+      desktopPct: 20,
+      mobilePct: 80,
+      desktopN: 200,
+      mobileN: 800,
+      desktopConv: 20,
+      desktopCvr: "10.0%",
+      mobileConv: 24,
+      mobileCvr: "3.0%"
+    }
+  ];
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const panel1Wrap = document.getElementById("panel1-wrap");
+  const panel2Wrap = document.getElementById("panel2-wrap");
+  const tooltipEl = document.getElementById("tooltip");
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function svgEl(tag, attrs, parent) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+    }
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  function showTooltip(evt, html) {
+    tooltipEl.innerHTML = html;
+    tooltipEl.classList.add("visible");
+    tooltipEl.setAttribute("aria-hidden", "false");
+    positionTooltip(evt);
+  }
+
+  function positionTooltip(evt) {
+    const pad = 12;
+    const rect = tooltipEl.getBoundingClientRect();
+    let x = evt.clientX + 14;
+    let y = evt.clientY - rect.height - 12;
+
+    if (x + rect.width + pad > window.innerWidth) {
+      x = evt.clientX - rect.width - 14;
+    }
+    if (x < pad) x = pad;
+
+    if (y < pad) {
+      y = evt.clientY + 16;
+    }
+    if (y + rect.height + pad > window.innerHeight) {
+      y = window.innerHeight - rect.height - pad;
+    }
+
+    tooltipEl.style.left = x + "px";
+    tooltipEl.style.top = y + "px";
+  }
+
+  function hideTooltip() {
+    tooltipEl.classList.remove("visible");
+    tooltipEl.setAttribute("aria-hidden", "true");
+  }
+
+  function attachTooltip(target, htmlBuilder) {
+    target.addEventListener("mouseenter", (e) => showTooltip(e, htmlBuilder()));
+    target.addEventListener("mousemove", positionTooltip);
+    target.addEventListener("mouseleave", hideTooltip);
+    target.addEventListener("focus", (e) => {
+      const r = target.getBoundingClientRect();
+      showTooltip({ clientX: r.left + r.width / 2, clientY: r.top }, htmlBuilder());
+    });
+    target.addEventListener("blur", hideTooltip);
+  }
+
+  function renderPanel1(containerWidth) {
+    const width = Math.max(300, Math.min(760, containerWidth));
+    const isNarrow = width < 500;
+    const height = isNarrow ? 305 : 320;
+
+    const margin = {
+      top: 44,
+      right: isNarrow ? 8 : 16,
+      bottom: 40,
+      left: isNarrow ? 38 : 46
+    };
+    const plotW = width - margin.left - margin.right;
+    const plotH = height - margin.top - margin.bottom;
+
+    const yMax = 12;
+    const yScale = (val) => margin.top + plotH - (val / yMax) * plotH;
+
+    const textPrimary = cssVar("--text-primary");
+    const textSecondary = cssVar("--text-secondary");
+    const gridColor = cssVar("--grid-line");
+    const borderColor = cssVar("--border");
+    const overallTint = cssVar("--overall-tint");
+    const overallBorder = cssVar("--overall-border");
+    const controlColor = cssVar("--control-bar");
+    const winColor = cssVar("--variant-win");
+    const lossColor = cssVar("--variant-loss");
+
+    const pillWinBg = cssVar("--pill-win-bg");
+    const pillWinText = cssVar("--pill-win-text");
+    const pillWinBorder = cssVar("--pill-win-border");
+    const pillLossBg = cssVar("--pill-loss-bg");
+    const pillLossText = cssVar("--pill-loss-text");
+    const pillLossBorder = cssVar("--pill-loss-border");
+
+    panel1Wrap.innerHTML = "";
+    const svg = svgEl("svg", {
+      viewBox: `0 0 ${width} ${height}`,
+      width: width,
+      height: height,
+      role: "img",
+      "aria-label": "Grouped bar chart comparing Control and Variant conversion rates across Desktop Visitors (8.0% vs 10.0%), Mobile Visitors (2.0% vs 3.0%), and Overall Combined (6.8% vs 4.4%)."
+    }, panel1Wrap);
+
+    const groupSlotW = plotW / 3;
+    const overallX = margin.left + groupSlotW * 2;
+
+    // Subtle highlight backdrop behind "Overall Combined" to separate aggregate from segments
+    svgEl("rect", {
+      x: overallX + 6,
+      y: margin.top - 26,
+      width: groupSlotW - 8,
+      height: plotH + 26,
+      rx: 6,
+      fill: overallTint,
+      stroke: overallBorder,
+      "stroke-width": 1
+    }, svg);
+
+    // Label at top of highlight box
+    const aggBadge = svgEl("text", {
+      x: overallX + 6 + (groupSlotW - 8) / 2,
+      y: margin.top - 10,
+      "text-anchor": "middle",
+      fill: pillLossText,
+      "font-size": isNarrow ? 9 : 10,
+      "font-weight": 700,
+      "letter-spacing": "0.05em"
+    }, svg);
+    aggBadge.textContent = isNarrow ? "AGGREGATE" : "COMBINED AGGREGATE";
+
+    // Dashed vertical divider separating segments from overall
+    svgEl("line", {
+      x1: overallX - 1,
+      y1: margin.top - 22,
+      x2: overallX - 1,
+      y2: margin.top + plotH,
+      stroke: borderColor,
+      "stroke-width": 1,
+      "stroke-dasharray": "4,4"
+    }, svg);
+
+    // Horizontal Y-axis gridlines & labels
+    const ticks = [0, 2, 4, 6, 8, 10, 12];
+    ticks.forEach((t) => {
+      const y = yScale(t);
+      svgEl("line", {
+        x1: margin.left,
+        y1: y,
+        x2: margin.left + plotW,
+        y2: y,
+        stroke: t === 0 ? borderColor : gridColor,
+        "stroke-width": t === 0 ? 1.2 : 1
+      }, svg);
+
+      const lbl = svgEl("text", {
+        x: margin.left - 8,
+        y: y + 4,
+        "text-anchor": "end",
+        fill: textSecondary,
+        "font-size": isNarrow ? 10.5 : 11.5
+      }, svg);
+      lbl.textContent = t + "%";
+    });
+
+    // Bar geometry
+    const barW = Math.min(isNarrow ? 34 : 58, Math.floor(groupSlotW * 0.29));
+    const barGap = isNarrow ? 6 : 12;
+
+    conversionRates.forEach((d, idx) => {
+      const centerX = margin.left + groupSlotW * idx + groupSlotW / 2 + (idx === 2 ? 2 : 0);
+      const ctrlX = centerX - barGap / 2 - barW;
+      const varX = centerX + barGap / 2;
+
+      const ctrlY = yScale(d.control);
+      const ctrlH = margin.top + plotH - ctrlY;
+      const varY = yScale(d.variant);
+      const varH = margin.top + plotH - varY;
+
+      // Control Bar Group
+      const ctrlG = svgEl("g", { class: "bar-hit", tabindex: "0" }, svg);
+      svgEl("rect", {
+        class: "bar-rect",
+        x: ctrlX,
+        y: ctrlY,
+        width: barW,
+        height: ctrlH,
+        rx: 3,
+        fill: controlColor
+      }, ctrlG);
+
+      const ctrlPctLbl = svgEl("text", {
+        x: ctrlX + barW / 2,
+        y: ctrlY - (isNarrow ? 14 : 17),
+        "text-anchor": "middle",
+        fill: textPrimary,
+        "font-size": isNarrow ? 11 : 12.5,
+        "font-weight": 700
+      }, ctrlG);
+      ctrlPctLbl.textContent = d.control.toFixed(1) + "%";
+
+      const ctrlCntLbl = svgEl("text", {
+        x: ctrlX + barW / 2,
+        y: ctrlY - 4,
+        "text-anchor": "middle",
+        fill: textSecondary,
+        "font-size": isNarrow ? 9.5 : 10.5
+      }, ctrlG);
+      ctrlCntLbl.textContent = `${d.controlConv}/${d.controlN}`;
+
+      attachTooltip(ctrlG, () => `
+        <div class="tooltip-title">${d.segment} &mdash; Control</div>
+        <div class="tooltip-row"><span>Conversion Rate</span><strong>${d.control.toFixed(1)}%</strong></div>
+        <div class="tooltip-row"><span>Conversions</span><strong>${d.controlConv.toLocaleString()} / ${d.controlN.toLocaleString()}</strong></div>
+        <div class="tooltip-delta" style="color:${d.isLoss ? '#F28B82' : '#8AB4F8'}">Variant vs. Control: ${d.diff}</div>
+      `);
+
+      // Variant Bar Group
+      const varG = svgEl("g", { class: "bar-hit", tabindex: "0" }, svg);
+      const varFill = d.isLoss ? lossColor : winColor;
+      svgEl("rect", {
+        class: "bar-rect",
+        x: varX,
+        y: varY,
+        width: barW,
+        height: varH,
+        rx: 3,
+        fill: varFill
+      }, varG);
+
+      const varPctLbl = svgEl("text", {
+        x: varX + barW / 2,
+        y: varY - (isNarrow ? 14 : 17),
+        "text-anchor": "middle",
+        fill: d.isLoss ? pillLossText : pillWinText,
+        "font-size": isNarrow ? 11 : 12.5,
+        "font-weight": 700
+      }, varG);
+      varPctLbl.textContent = d.variant.toFixed(1) + "%";
+
+      const varCntLbl = svgEl("text", {
+        x: varX + barW / 2,
+        y: varY - 4,
+        "text-anchor": "middle",
+        fill: textSecondary,
+        "font-size": isNarrow ? 9.5 : 10.5
+      }, varG);
+      varCntLbl.textContent = `${d.variantConv}/${d.variantN}`;
+
+      attachTooltip(varG, () => `
+        <div class="tooltip-title">${d.segment} &mdash; Variant</div>
+        <div class="tooltip-row"><span>Conversion Rate</span><strong>${d.variant.toFixed(1)}%</strong></div>
+        <div class="tooltip-row"><span>Conversions</span><strong>${d.variantConv.toLocaleString()} / ${d.variantN.toLocaleString()}</strong></div>
+        <div class="tooltip-delta" style="color:${d.isLoss ? '#F28B82' : '#8AB4F8'}">Lift vs. Control: ${d.diff}</div>
+      `);
+
+      // Delta Callout Pill above each pair
+      const topBarY = Math.min(ctrlY, varY);
+      const pillText = isNarrow ? d.shortDiff : d.diff;
+      const pillH = 22;
+      const pillW = Math.min(groupSlotW - 14, isNarrow ? 92 : (d.isLoss ? 168 : 158));
+      const pillX = centerX - pillW / 2;
+      const pillY = Math.max(margin.top - 18, topBarY - (isNarrow ? 50 : 56));
+
+      svgEl("rect", {
+        x: pillX,
+        y: pillY,
+        width: pillW,
+        height: pillH,
+        rx: 11,
+        fill: d.isLoss ? pillLossBg : pillWinBg,
+        stroke: d.isLoss ? pillLossBorder : pillWinBorder,
+        "stroke-width": 1
+      }, svg);
+
+      const pillTxtEl = svgEl("text", {
+        x: centerX,
+        y: pillY + 14.5,
+        "text-anchor": "middle",
+        fill: d.isLoss ? pillLossText : pillWinText,
+        "font-size": isNarrow ? 10 : 11,
+        "font-weight": 700
+      }, svg);
+      pillTxtEl.textContent = pillText;
+
+      // X-axis Segment Label
+      const xLbl = svgEl("text", {
+        x: centerX,
+        y: margin.top + plotH + 22,
+        "text-anchor": "middle",
+        fill: textPrimary,
+        "font-size": isNarrow ? 11.5 : 13,
+        "font-weight": idx === 2 ? 700 : 600
+      }, svg);
+      xLbl.textContent = isNarrow ? d.shortLabel : d.segment;
+    });
+  }
+
+  function renderPanel2(containerWidth) {
+    const width = Math.max(300, Math.min(760, containerWidth));
+    const isNarrow = width < 500;
+
+    const margin = isNarrow
+      ? { top: 24, right: 12, bottom: 38, left: 10 }
+      : { top: 10, right: 20, bottom: 38, left: 138 };
+
+    const barH = isNarrow ? 34 : 38;
+    const rowStep = isNarrow ? 66 : 56;
+    const plotW = width - margin.left - margin.right;
+    const plotH = rowStep * 2 - (isNarrow ? 12 : 12);
+    const height = margin.top + plotH + margin.bottom;
+
+    const xScale = (pct) => margin.left + (pct / 100) * plotW;
+
+    const textPrimary = cssVar("--text-primary");
+    const textSecondary = cssVar("--text-secondary");
+    const gridColor = cssVar("--grid-line");
+    const borderColor = cssVar("--border");
+    const desktopColor = cssVar("--desktop-bar");
+    const desktopText = cssVar("--desktop-bar-text");
+    const mobileColor = cssVar("--mobile-bar");
+    const mobileText = cssVar("--mobile-bar-text");
+
+    panel2Wrap.innerHTML = "";
+    const svg = svgEl("svg", {
+      viewBox: `0 0 ${width} ${height}`,
+      width: width,
+      height: height,
+      role: "img",
+      "aria-label": "100% horizontal stacked bar chart showing traffic mix: Control received 80% Desktop (800) and 20% Mobile (200), whereas Variant received 20% Desktop (200) and 80% Mobile (800)."
+    }, panel2Wrap);
+
+    // Vertical gridlines (0% to 100%)
+    const xTicks = [0, 20, 40, 60, 80, 100];
+    xTicks.forEach((t) => {
+      const x = xScale(t);
+      svgEl("line", {
+        x1: x,
+        y1: margin.top - (isNarrow ? 10 : 4),
+        x2: x,
+        y2: margin.top + plotH,
+        stroke: t === 0 ? borderColor : gridColor,
+        "stroke-width": 1
+      }, svg);
+
+      const lbl = svgEl("text", {
+        x: x,
+        y: margin.top + plotH + 16,
+        "text-anchor": t === 0 ? "start" : (t === 100 ? "end" : "middle"),
+        fill: textSecondary,
+        "font-size": isNarrow ? 10 : 11
+      }, svg);
+      lbl.textContent = t + "%";
+    });
+
+    // X-axis title
+    const axisTitle = svgEl("text", {
+      x: margin.left + plotW / 2,
+      y: height - 4,
+      "text-anchor": "middle",
+      fill: textSecondary,
+      "font-size": 11,
+      "font-weight": 500
+    }, svg);
+    axisTitle.textContent = "Share of Visitors (%)";
+
+    trafficMix.forEach((row, idx) => {
+      const y = margin.top + idx * rowStep;
+
+      // Arm label
+      if (isNarrow) {
+        const armLbl = svgEl("text", {
+          x: margin.left,
+          y: y - 7,
+          "text-anchor": "start",
+          fill: textPrimary,
+          "font-size": 12,
+          "font-weight": 700
+        }, svg);
+        armLbl.textContent = row.armFull;
+      } else {
+        const armName = svgEl("text", {
+          x: margin.left - 12,
+          y: y + barH / 2 - 2,
+          "text-anchor": "end",
+          fill: textPrimary,
+          "font-size": 13,
+          "font-weight": 700
+        }, svg);
+        armName.textContent = row.arm;
+
+        const armN = svgEl("text", {
+          x: margin.left - 12,
+          y: y + barH / 2 + 13,
+          "text-anchor": "end",
+          fill: textSecondary,
+          "font-size": 11
+        }, svg);
+        armN.textContent = "n = 1,000";
+      }
+
+      const deskW = (row.desktopPct / 100) * plotW;
+      const mobW = (row.mobilePct / 100) * plotW;
+
+      // Desktop segment
+      const deskG = svgEl("g", { class: "bar-hit", tabindex: "0" }, svg);
+      svgEl("rect", {
+        class: "bar-rect",
+        x: margin.left,
+        y: y,
+        width: deskW,
+        height: barH,
+        rx: 2,
+        fill: desktopColor
+      }, deskG);
+
+      const deskLbl = svgEl("text", {
+        x: margin.left + deskW / 2,
+        y: y + barH / 2 + 4.5,
+        "text-anchor": "middle",
+        fill: desktopText,
+        "font-size": isNarrow ? 11 : 12,
+        "font-weight": 700
+      }, deskG);
+      deskLbl.textContent = row.desktopPct >= 50
+        ? `${row.desktopPct}% Desktop (${row.desktopN})`
+        : (isNarrow ? `${row.desktopPct}%` : `${row.desktopPct}% (${row.desktopN})`);
+
+      attachTooltip(deskG, () => `
+        <div class="tooltip-title">${row.arm} &mdash; Desktop Visitors</div>
+        <div class="tooltip-row"><span>Traffic Share</span><strong>${row.desktopPct}% (${row.desktopN.toLocaleString()} of 1,000)</strong></div>
+        <div class="tooltip-row"><span>Segment CVR</span><strong>${row.desktopCvr} (${row.desktopConv} conv.)</strong></div>
+        <div class="tooltip-delta" style="color:#12B5CB">${row.desktopPct > 50 ? 'High-converting Desktop traffic heavily skewed to Control' : 'Only 20% of Variant traffic came from high-converting Desktop'}</div>
+      `);
+
+      // Mobile segment
+      const mobG = svgEl("g", { class: "bar-hit", tabindex: "0" }, svg);
+      svgEl("rect", {
+        class: "bar-rect",
+        x: margin.left + deskW + 1.5,
+        y: y,
+        width: Math.max(0, mobW - 1.5),
+        height: barH,
+        rx: 2,
+        fill: mobileColor
+      }, mobG);
+
+      const mobLbl = svgEl("text", {
+        x: margin.left + deskW + mobW / 2,
+        y: y + barH / 2 + 4.5,
+        "text-anchor": "middle",
+        fill: mobileText,
+        "font-size": isNarrow ? 11 : 12,
+        "font-weight": 700
+      }, mobG);
+      mobLbl.textContent = row.mobilePct >= 50
+        ? `${row.mobilePct}% Mobile (${row.mobileN})`
+        : (isNarrow ? `${row.mobilePct}%` : `${row.mobilePct}% (${row.mobileN})`);
+
+      attachTooltip(mobG, () => `
+        <div class="tooltip-title">${row.arm} &mdash; Mobile Visitors</div>
+        <div class="tooltip-row"><span>Traffic Share</span><strong>${row.mobilePct}% (${row.mobileN.toLocaleString()} of 1,000)</strong></div>
+        <div class="tooltip-row"><span>Segment CVR</span><strong>${row.mobileCvr} (${row.mobileConv} conv.)</strong></div>
+        <div class="tooltip-delta" style="color:#C4C7C5">${row.mobilePct > 50 ? 'Low-converting Mobile traffic heavily skewed to Variant' : 'Only 20% of Control traffic came from lower-converting Mobile'}</div>
+      `);
+    });
+  }
+
+  function renderAll() {
+    const w = panel1Wrap.clientWidth || 760;
+    renderPanel1(w);
+    renderPanel2(w);
+  }
+
+  // Theme handling: prefers-color-scheme + host postMessage
+  window.addEventListener("message", (event) => {
+    if (event.data && (event.data.theme === "light" || event.data.theme === "dark")) {
+      document.documentElement.setAttribute("data-theme", event.data.theme);
+      renderAll();
+    }
+  });
+
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) {
+      mq.addEventListener("change", renderAll);
+    }
+  }
+
+  // Responsive redraw
+  if (typeof ResizeObserver !== "undefined") {
+    let lastWidth = 0;
+    const ro = new ResizeObserver((entries) => {
+      const w = Math.round(entries[0].contentRect.width);
+      if (w && w !== lastWidth) {
+        lastWidth = w;
+        renderAll();
+      }
+    });
+    ro.observe(panel1Wrap);
+  } else {
+    window.addEventListener("resize", renderAll);
+  }
+
+  // Immediate initial render
+  renderAll();
+})();
+</script>
+
+</body></html>

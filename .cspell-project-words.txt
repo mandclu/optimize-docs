@@ -112,3 +112,14 @@ venv
 vuid
 webform
 workerd
+sublabel
+gridlines
+bonf
+fwer
+pymdown
+markupsafe
+pathspec
+pygments
+pyyaml
+tomli
+inlinehilite

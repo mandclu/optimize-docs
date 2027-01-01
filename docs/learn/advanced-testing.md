@@ -77,8 +77,8 @@ Imagine that you try to hear a whisper in a noisy room. The whisper is the effec
 
 **CUPED** (Controlled-experiment Using Pre-Experiment Data) removes part of the noise. It looks at what each visitor did in the days *before* the test, and subtracts what could be predicted from that. The regular customer spent a lot last month too, so that $500 says little about your change. Because the earlier behavior can't have been caused by the test, this doesn't favor either version.
 
-<figure markdown="span">
-  ![Two confidence intervals for the same experiment. The standard test gives +$2.13, with a range from −$0.14 to +$4.40 that includes zero: inconclusive. With CUPED the result is +$2.10, with a range from +$1.02 to +$3.18: significant, with 77.2% less variance.](images/cuped-confidence-intervals.png)
+<figure markdown="span" style="width: 100%;">
+  <iframe src="charts/cuped.html" title="Two confidence intervals for the same experiment, without and with CUPED" loading="lazy" style="width: 100%; height: 334px; border: 0;"></iframe>
   <figcaption>A simulation of a shop with 1,500 returning customers in each version. What they spent before and during the test is very strongly related here (correlation 0.88), so the gain is unusually large.</figcaption>
 </figure>
 
