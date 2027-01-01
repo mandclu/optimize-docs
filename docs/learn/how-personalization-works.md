@@ -75,26 +75,29 @@ Browser and edge work only with some rules. A/B tests, for example, are always d
 
 Most sites should start with the server, and change that only for a page where it proves too slow.
 
-## Two rules that aren't negotiable
+## Three rules that never change
 
-### Privacy comes first
+These are the same three rules as on the [home page](../index.md#three-rules-that-never-change), with the reasons behind them. [Architecture](../overview/architecture.md#three-rules-that-never-change) has the technical details.
 
-Nothing is recorded until an administrator chooses how consent works. With a consent tool such as [Klaro](https://klaro.org/), visitor facts are stored only after the visitor agrees.
-
-Two more safeguards matter to editors:
-
-- **The allowlist.** An administrator lists the campaign values that may be recorded. Anything else becomes `other`. A name or an email address that someone put in a link therefore isn't recorded as a campaign.
-- **Drupal's reports are counts.** They have no IP addresses, browser details or visitor IDs.
-
-Check that visitors can actually say yes. Klaro shows no dialog by default, and Drupal CMS offers only a **My privacy settings** link in the footer. If nobody finds it, almost everyone sees the Default. [Consent and GDPR](../privacy/consent-and-gdpr.md) describes what is stored and for how long.
-
-### Personalization is not security
+### 1. Never use personalization for access control
 
 Visitors control their own links, cookies and browser details. Anyone can add `?utm_campaign=vip` to an address.
 
 Never use a personalization rule to hide confidential content, give someone a role, get past a paywall or skip a step in the checkout. Personalization decides which *public* experience fits best. Drupal's permissions decide who may see what. The OWASP [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) explains why that check belongs on the server.
 
 This isn't theoretical: in September 2026 an [access bypass in Smart Content](https://www.drupal.org/sa-contrib-2026-190), another personalization module for Drupal, had to be fixed. Any tool that chooses content can have such a flaw, so nothing you show with it should need protecting.
+
+### 2. No consent, no storage
+
+Nothing about a visitor is used or stored until an administrator chooses how consent works. With a consent tool such as [Klaro](https://klaro.org/), visitor facts are stored only after the visitor agrees.
+
+Check that visitors can actually say yes. Klaro shows no dialog by default, and Drupal CMS offers only a **My privacy settings** link in the footer. If nobody finds it, almost everyone sees the Default. [Consent and GDPR](../privacy/consent-and-gdpr.md) describes what is stored and for how long.
+
+### 3. No personal data in analytics
+
+Drupal's reports are counts. They have no IP addresses, browser details or visitor IDs.
+
+Campaign values are limited too. An administrator lists the ones that may be recorded, and anything else becomes `other`. A name or an email address that someone put in a link therefore isn't recorded as a campaign.
 
 ## Try it in Drupal
 
